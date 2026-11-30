@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#2d4a3b","surface-tint":"#476555","primary":"#163326","secondary-fixed-dim":"#fcb799","background":"#f5fbf4","on-secondary-fixed":"#341001","tertiary-fixed-dim":"#c2c8c2","inverse-on-surface":"#ecf2ec","surface-container":"#eaefe9","on-secondary-container":"#7a4730","tertiary":"#29302c","surface-bright":"#f5fbf4","secondary":"#865139","on-background":"#171d19","on-tertiary-container":"#adb3ae","outline":"#727973","surface-variant":"#dee4de","on-secondary-fixed-variant":"#6a3a24","on-tertiary-fixed-variant":"#424844","surface-container-low":"#eff5ef","surface":"#f5fbf4","tertiary-container":"#404642","secondary-container":"#ffb99b","inverse-surface":"#2c322e","on-surface-variant":"#424844","on-error":"#ffffff","surface-container-lowest":"#ffffff","tertiary-fixed":"#dee4de","on-primary":"#ffffff","outline-variant":"#c2c8c2","surface-dim":"#d6dcd5","on-primary-fixed-variant":"#304d3e","on-error-container":"#93000a","surface-container-high":"#e4eae3","on-secondary":"#ffffff","surface-container-highest":"#dee4de","on-primary-container":"#99b9a5","error":"#ba1a1a","inverse-primary":"#adceba","secondary-fixed":"#ffdbcd","on-primary-fixed":"#032014","on-tertiary-fixed":"#171d19","error-container":"#ffdad6","primary-fixed-dim":"#adceba","primary-fixed":"#c9ead6","on-surface":"#171d19","on-tertiary":"#ffffff"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"gutter":"1.5rem","space-xl":"2.5rem","margin":"2.5rem","space-md":"1rem","space-lg":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem"},fontFamily:{"label-md":["Inter"],"headline-md":["Newsreader"],"display":["Newsreader"],"headline-sm":["Inter"],"body-lg":["Inter"],"body-sm":["Inter"],"label-sm":["Inter"],"mono-data":["JetBrains Mono"],"body-md":["Inter"],"headline-lg":["Newsreader"]},fontSize:{"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"500"}],"display":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"400"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"mono-data":["12px",{"lineHeight":"16px","letterSpacing":"0","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-low border-r border-outline-variant z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm border-b border-outline-variant"><span class="material-symbols-outlined text-primary text-[22px]">auto_stories</span><span class="font-headline-md text-headline-md font-medium tracking-tight text-on-surface">CampusTrace</span></div><div class="px-space-md pt-space-lg pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Desk &amp; Intelligence</span></div><nav class="px-space-sm space-y-space-xs flex flex-col" data-active-classes="bg-surface-container-highest text-on-surface font-semibold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="overview" href="#"><span class="material-symbols-outlined text-[19px]">dashboard</span><span>Overview</span></a><a aria-current="page" class="flex items-center justify-between px-space-md py-space-sm rounded transition-colors bg-surface-container-highest text-on-surface font-semibold" data-path="my-inbox" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[19px]">inbox</span><span>My Inbox</span></div><span class="font-mono-data text-mono-data px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-medium">3</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="opportunities" href="#"><span class="material-symbols-outlined text-[19px]">travel_explore</span><span>Opportunities</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="applications" href="#"><span class="material-symbols-outlined text-[19px]">description</span><span>Applications</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="tasks-and-deadlines" href="#"><span class="material-symbols-outlined text-[19px]">checklist</span><span>Tasks &amp; Deadlines</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="calendar" href="#"><span class="material-symbols-outlined text-[19px]">calendar_today</span><span>Calendar</span></a></nav></div><div class="border-t border-outline-variant p-space-sm bg-surface-container-low"><div class="px-space-sm py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Scholarly Record</span></div><nav class="space-y-space-xs flex flex-col" data-active-classes="bg-surface-container-highest text-on-surface font-semibold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="student-profile" href="#"><span class="material-symbols-outlined text-[19px]">account_box</span><span>Student Profile</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[19px]">tune</span><span>Settings</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="help" href="#"><span class="material-symbols-outlined text-[19px]">help_outline</span><span>Help</span></a></nav><div class="mt-space-sm pt-space-sm border-t border-outline-variant px-space-sm flex items-center justify-between text-on-surface-variant"><span class="font-mono-data text-mono-data text-outline">v2.4 · Academic</span><span class="material-symbols-outlined text-[16px] text-outline">verified</span></div></div></aside><div class="pl-60 min-h-screen flex flex-col"><header class="fixed top-0 left-60 right-0 h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-40 px-margin flex items-center justify-between gap-space-lg"><div class="flex-1 max-w-lg"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-outline text-[18px]">search</span><input class="w-full h-9 pl-10 pr-space-md bg-surface-container-lowest border border-outline-variant rounded font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-colors" placeholder="Search grants, fellowships, labs, archives (Press / to focus)..." type="text"/></div></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs px-space-md h-9 bg-primary-container text-on-primary rounded font-label-md text-label-md hover:bg-primary transition-colors focus:ring-1 focus:ring-primary" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>+ Quick Capture</span></button><button aria-label="Notifications" class="w-9 h-9 flex items-center justify-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-secondary"></span></button><div class="h-5 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm"><div class="text-right hidden sm:block"><div class="font-label-md text-label-md text-on-surface font-medium leading-tight">Eleni Vance</div><div class="font-label-sm text-label-sm text-outline">Fellow · Comparative Lit</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface flex-1 px-margin py-space-xl"><div class="flex flex-col w-full">
+<!-- Top Context Header & Actions Bar -->
+<div class="w-full flex flex-col md:flex-row md:items-center justify-between pb-space-lg mb-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs font-mono-data text-mono-data text-outline">
+<span>My Inbox</span>
+<span class="material-symbols-outlined text-[13px]">chevron_right</span>
+<span>Review Extraction</span>
+<span class="text-tertiary-container font-medium">#4910</span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary ml-1"></span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Awaiting Verification</span>
+</div>
+<div class="flex items-baseline gap-space-md">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Google STEP Internship — Summer 2026</h1>
+</div>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[15px] text-surface-tint">link</span>
+<span>Synthesized from LinkedIn Post capture • Archival snapshot recorded 14 minutes ago</span>
+</p>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-space-sm mt-space-md md:mt-0">
+<button class="px-space-md py-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors flex items-center gap-space-xs" id="btn-reject" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>Reject Draft</span>
+</button>
+<button class="px-space-md py-space-sm rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center gap-space-xs" id="btn-reextract" type="button">
+<span class="material-symbols-outlined text-[16px]">history_edu</span>
+<span>Re-parse Text</span>
+</button>
+<button class="px-space-lg py-space-sm rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all flex items-center gap-space-xs" id="btn-approve" type="button">
+<span class="material-symbols-outlined text-[17px]">verified</span>
+<span>Approve &amp; Save Opportunity</span>
+</button>
+</div>
+</div>
+<!-- Notification Banner (Human-in-the-loop audit message) -->
+<div class="mb-space-lg p-space-md rounded bg-surface-container-low flex items-start gap-space-md">
+<span class="material-symbols-outlined text-surface-tint text-[20px] mt-0.5">manage_search</span>
+<div class="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="font-body-sm text-body-sm text-on-surface">
+<span class="font-medium text-primary">Academic Integrity Check:</span>
+        7 metadata anchors were ground-truthed against student registry parameters. Click any field on the right pane to modify parsed tokens prior to indexing in your scholarly pipeline.
+      </div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-mono-data text-mono-data text-outline">Confidence: 94.2%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="w-[94%] h-full bg-surface-tint"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Two-Pane Work Desk -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT PANE: Source Evidence & Eligibility (~42% width = 5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Source Evidence Section -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-surface-tint text-[18px]">menu_book</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Original Source Evidence</h2>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline bg-surface-container px-space-xs py-0.5 rounded">Raw Input</span>
+</div>
+<!-- Meta strip -->
+<div class="p-space-sm rounded bg-surface-container-low font-mono-data text-mono-data text-outline flex items-center justify-between">
+<span class="flex items-center gap-space-xs truncate">
+<span class="material-symbols-outlined text-[14px]">public</span>
+            linkedin.com/posts/google-students/step-2026-announcement
+          </span>
+<span class="text-tertiary-container shrink-0 ml-space-sm">Oct 23, 2025 · 09:42 AM</span>
+</div>
+<!-- Post Content Preview with Sage Highlights -->
+<div class="rounded-lg bg-surface-bright p-space-md font-body-sm text-body-sm text-on-surface leading-relaxed relative overflow-hidden">
+<div class="flex items-center gap-space-sm mb-space-sm pb-space-xs">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md text-primary font-medium">G</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-medium text-on-surface">Google Students Early Career Hub</span>
+<span class="font-label-sm text-label-sm text-outline">Verified Organization • 4.2M Followers</span>
+</div>
+</div>
+<div class="space-y-space-sm text-on-surface-variant font-body-sm">
+<p>
+              We are thrilled to announce that applications for the
+              <mark class="bg-primary-fixed text-on-primary-fixed font-medium px-1 rounded">Google STEP Internship — Summer 2026</mark>
+              are officially live! STEP (Student Training in Engineering Program) is a 12-week development program crafted for historical underrepresentation in computing.
+            </p>
+<p>
+              Targeting current
+              <mark class="bg-primary-fixed text-on-primary-fixed font-medium px-1 rounded">1st or 2nd year undergraduate students majoring in Computer Science or related STEM disciplines</mark>.
+              Selected cohorts will be based primarily across our
+              <mark class="bg-primary-fixed text-on-primary-fixed font-medium px-1 rounded">Mountain View, CA</mark>
+              campus under a collaborative hybrid team framework.
+            </p>
+<p>
+              Selected interns receive a comprehensive competitive stipend package evaluated at
+              <mark class="bg-primary-fixed text-on-primary-fixed font-medium px-1 rounded">$8,500/month along with full university housing support</mark>
+              or monthly lodging allowances.
+            </p>
+<p>
+              Firm application deadline:
+              <mark class="bg-secondary-fixed text-on-secondary-fixed font-semibold px-1 rounded">November 14, 2025 at 11:59 PM PST</mark>.
+              Submissions require an updated resume, academic transcript, and answers to two prompt reflections.
+            </p>
+</div>
+<!-- Highlight Legend -->
+<div class="mt-space-md pt-space-sm flex items-center gap-space-md text-[11px] font-label-sm text-outline">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded bg-primary-fixed inline-block"></span>
+<span>Primary Criteria</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded bg-secondary-fixed inline-block"></span>
+<span>Deadline Constraint</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Eligibility Assessment Section -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-surface-tint text-[18px]">fact_check</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Eligibility Assessment</h2>
+</div>
+<span class="px-space-sm py-0.5 rounded font-label-sm text-label-sm uppercase tracking-wider bg-primary-fixed text-on-primary-fixed font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+            Likely Eligible
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Synthesized by cross-referencing extracted opportunity rules against student record
+          <span class="font-mono-data text-mono-data text-primary font-medium">#UG-84920 (Eleni Vance)</span>.
+        </p>
+<!-- Eligibility Matrix breakdown -->
+<div class="flex flex-col gap-space-sm">
+<!-- Item 1 -->
+<div class="p-space-sm rounded bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-surface-tint text-[18px] shrink-0 mt-0.5">verified_user</span>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">Academic Standing</span>
+<span class="font-mono-data text-mono-data text-surface-tint font-medium">Matches Profile</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Target matches registered CS Sophomore status. Candidate is currently in Year 2 of B.S. in Computer Science.
+              </p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-space-sm rounded bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-surface-tint text-[18px] shrink-0 mt-0.5">school</span>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">GPA Metric on Record</span>
+<span class="font-mono-data text-mono-data text-surface-tint font-medium">3.88 Cumulative</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Surpasses general competitive threshold (3.00 standard benchmark).
+              </p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-space-sm rounded bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">pending_actions</span>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">Recommendation Contingency</span>
+<span class="font-mono-data text-mono-data text-secondary font-medium">1 Letter Optional/Advised</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Secondary review stages require academic sponsor reference. Prof. M. Hawthorne letter remains pending in dossier.
+              </p>
+</div>
+</div>
+<!-- Item 4: Warning on Missing Authorization -->
+<div class="p-space-sm rounded bg-secondary-fixed/40 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">warning</span>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-secondary-fixed font-medium">Authorization Scope Unspecified</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Flagged</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-secondary-fixed mt-0.5">
+                Nationality/Sponsorship restrictions were not explicitly stated in the source text. Confirm F-1 / CPT work authorization compatibility directly with the recruiting portal.
+              </p>
+</div>
+</div>
+</div>
+<!-- Student Profile Quick Card -->
+<div class="mt-space-xs p-space-sm rounded bg-surface-bright flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md">EV</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-medium">Eleni Vance (Cohort 2027)</div>
+<div class="font-body-sm text-body-sm text-outline">Dept. of Computer Science &amp; Linguistics</div>
+</div>
+</div>
+<a class="font-label-sm text-label-sm text-surface-tint hover:underline flex items-center gap-0.5" href="#">
+<span>Dossier</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</div>
+</section>
+</div>
+<!-- RIGHT PANE: Structured Extracted Fields (~58% width = 7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-surface-tint text-[18px]">tune</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Extracted Opportunity Ledger</h2>
+</div>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">Review, verify and override extracted schema attributes prior to committing to records.</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-mono-data text-mono-data text-outline hidden items-center gap-1" id="saved-state-indicator">
+<span class="material-symbols-outlined text-[14px] text-surface-tint">check</span>
+<span>Changes Saved</span>
+</span>
+</div>
+</div>
+<!-- Field Rows Container -->
+<form class="space-y-space-md" id="extraction-form" onsubmit="event.preventDefault()">
+<!-- Field 1: Title -->
+<div class="group relative rounded-lg p-space-sm bg-surface-bright hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold" for="f-title">Opportunity Title</label>
+<span class="font-mono-data text-mono-data text-surface-tint flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">pin_drop</span>
+                Found in Title Header
+              </span>
+</div>
+<input class="w-full bg-transparent font-headline-md text-headline-md text-primary focus:outline-none focus:bg-surface-container-lowest px-space-xs py-1 rounded transition-colors" id="f-title" type="text" value="Google STEP Internship — Summer 2026"/>
+</div>
+<!-- Row: Organization & Category -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Organization -->
+<div class="rounded-lg p-space-sm bg-surface-bright hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold" for="f-org">Organization</label>
+<span class="font-mono-data text-mono-data text-surface-tint flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+                  Verified
+                </span>
+</div>
+<input class="w-full bg-transparent font-headline-sm text-headline-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest px-space-xs py-1 rounded transition-colors" id="f-org" type="text" value="Google"/>
+</div>
+<!-- Category Dropdown -->
+<div class="rounded-lg p-space-sm bg-surface-bright hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold" for="f-category">Academic Category</label>
+<span class="font-mono-data text-mono-data text-outline">Inferred</span>
+</div>
+<div class="relative">
+<select class="w-full bg-transparent font-label-md text-label-md text-on-surface focus:outline-none focus:bg-surface-container-lowest px-space-xs py-1.5 rounded transition-colors appearance-none pr-6 cursor-pointer" id="f-category">
+<option selected="" value="internship">Internship • Undergraduate Industry Fellowship</option>
+<option value="research">Academic Lab Research Program</option>
+<option value="grant">Undergraduate Travel / Research Grant</option>
+<option value="scholarship">Endowed Merit Scholarship</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-[16px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Row: Deadline & Compensation -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Application Deadline -->
+<div class="rounded-lg p-space-sm bg-surface-bright hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold" for="f-deadline">Application Deadline</label>
+<span class="font-mono-data text-mono-data text-secondary flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[13px]">hourglass_top</span>
+                  22 Days Left
+                </span>
+</div>
+<input class="w-full bg-transparent font-label-md text-label-md text-primary font-medium focus:outline-none focus:bg-surface-container-lowest px-space-xs py-1 rounded transition-colors" id="f-deadline" type="text" value="November 14, 2025 (11:59 PM PST)"/>
+<div class="mt-1 font-mono-data text-mono-data text-outline text-[11px]">Provenance: Found in paragraph 4</div>
+</div>
+<!-- Compensation / Stipend -->
+<div class="rounded-lg p-space-sm bg-surface-bright hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold" for="f-comp">Compensation / Stipend</label>
+<span class="font-mono-data text-mono-data text-surface-tint">Found in paragraph 3</span>
+</div>
+<input class="w-full bg-transparent font-label-md text-label-md text-on-surface font-medium focus:outline-none focus:bg-surface-container-lowest px-space-xs py-1 rounded transition-colors" id="f-comp" type="text" value="$8,500/month + Housing Stipend"/>
+<div class="mt-1 font-mono-data text-mono-data text-outline text-[11px]">Taxable direct compensation grant</div>
+</div>
+</div>
+<!-- Location & Format -->
+<div class="rounded-lg p-space-sm bg-surface-bright hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold" for="f-location">Location &amp; Delivery Format</label>
+<span class="font-mono-data text-mono-data text-surface-tint">Extracted Context</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[18px]">location_on</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest px-space-xs py-1 rounded transition-colors" id="f-location" type="text" value="Mountain View, CA / Hybrid (Campus Cohort)"/>
+</div>
+</div>
+<!-- Eligibility Requirements Text -->
+<div class="rounded-lg p-space-sm bg-surface-bright hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold" for="f-eligibility">Eligibility Requirements</label>
+<span class="font-mono-data text-mono-data text-surface-tint">Paragraph 2 Synthesized</span>
+</div>
+<textarea class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest px-space-xs py-1 rounded transition-colors resize-none" id="f-eligibility" rows="2">1st or 2nd year undergraduate student currently enrolled in Computer Science or related STEM disciplines.</textarea>
+</div>
+<!-- Nationality / Work Auth with Warning Chip -->
+<div class="rounded-lg p-space-sm bg-surface-bright hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Nationality / Work Authorization</label>
+<span class="px-space-xs py-0.5 rounded font-label-sm text-label-sm uppercase tracking-wider bg-secondary-fixed text-on-secondary-fixed font-semibold flex items-center gap-1 cursor-pointer" onclick="toggleAuthModal()">
+<span class="material-symbols-outlined text-[13px]">add_circle</span>
+                Missing in Source • Specify F-1/CPT
+              </span>
+</div>
+<div class="flex items-center justify-between">
+<input class="w-full bg-transparent font-body-sm text-body-sm text-secondary focus:outline-none focus:bg-surface-container-lowest px-space-xs py-1 rounded transition-colors" id="f-auth" placeholder="Click to specify authorization constraints (e.g. US Citizen, Permanent Resident, F-1 CPT / OPT eligible)..." type="text" value="Requires clarification upon portal access • Inquired with ISO Advisor"/>
+</div>
+</div>
+<!-- Required Documents -->
+<div class="rounded-lg p-space-sm bg-surface-bright hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold" for="f-docs">Required Dossier Documents</label>
+<span class="font-mono-data text-mono-data text-surface-tint">3 Artifacts</span>
+</div>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest px-space-xs py-1 rounded transition-colors" id="f-docs" type="text" value="Resume/CV, Unofficial Academic Transcript, 2 Short Answer Responses"/>
+</div>
+<!-- Application Link with External Navigation -->
+<div class="rounded-lg p-space-sm bg-surface-bright hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold" for="f-link">Official Application Link</label>
+<span class="font-mono-data text-mono-data text-surface-tint flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">link</span>
+                Extracted Anchor
+              </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<input class="w-full bg-transparent font-mono-data text-mono-data text-primary focus:outline-none focus:bg-surface-container-lowest px-space-xs py-1 rounded transition-colors" id="f-link" type="text" value="https://careers.google.com/students/step"/>
+<a class="shrink-0 w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors" href="https://careers.google.com/students/step" rel="noopener noreferrer" target="_blank" title="Open destination URL">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+</div>
+</form>
+<!-- Provenance Footer Audit Trail -->
+<div class="pt-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm font-mono-data text-mono-data text-outline">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[16px] text-surface-tint">history</span>
+<span>Synthesizer Model: Archival Claude 3.5 • Prompt Hash #7b98a</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span>Click any value to edit</span>
+<span>•</span>
+<button class="hover:text-primary underline" onclick="resetDefaults()" type="button">Reset to Parsed</button>
+</div>
+</div>
+</section>
+<!-- Associated Tasks & Suggested Milestones (Data-rich preview) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-surface-tint text-[18px]">checklist_rtl</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Pre-Generated Milestone Checklist</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Will be populated to Tasks on Approval</span>
+</div>
+<div class="space-y-space-xs">
+<!-- Task 1 -->
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-bright">
+<div class="flex items-center gap-space-sm">
+<span class="w-4 h-4 rounded bg-surface-container flex items-center justify-center text-[10px] text-outline font-mono-data">1</span>
+<span class="font-body-sm text-body-sm text-on-surface">Tailor CV to STEP software engineering core pillars</span>
+</div>
+<span class="font-mono-data text-mono-data text-outline">Due Nov 01</span>
+</div>
+<!-- Task 2 -->
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-bright">
+<div class="flex items-center gap-space-sm">
+<span class="w-4 h-4 rounded bg-surface-container flex items-center justify-center text-[10px] text-outline font-mono-data">2</span>
+<span class="font-body-sm text-body-sm text-on-surface">Draft prompt responses: Technical curiosity &amp; Team problem solving</span>
+</div>
+<span class="font-mono-data text-mono-data text-outline">Due Nov 07</span>
+</div>
+<!-- Task 3 -->
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-bright">
+<div class="flex items-center gap-space-sm">
+<span class="w-4 h-4 rounded bg-surface-container flex items-center justify-center text-[10px] text-outline font-mono-data">3</span>
+<span class="font-body-sm text-body-sm text-on-surface">Final submission through Google Careers portal</span>
+</div>
+<span class="font-mono-data text-mono-data text-secondary font-medium">Due Nov 14 (Hard)</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Interactive Modal: Fast Work Auth Specifier (Hidden by default) -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 hidden items-center justify-center p-space-md" id="auth-modal">
+<div class="bg-surface-container-lowest rounded-xl max-w-md w-full p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">assignment_turned_in</span>
+<h4 class="font-headline-sm text-headline-sm text-primary">Specify Work Authorization</h4>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="toggleAuthModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Select applicable status to append to the opportunity note and prevent eligibility mismatches during portfolio ranking:
+      </p>
+<div class="space-y-space-xs">
+<label class="flex items-center gap-space-sm p-space-sm rounded bg-surface-bright hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="accent-primary" name="auth-choice" type="radio" value="F-1 Visa with CPT/OPT Eligibility Verified"/>
+<div class="font-body-sm text-body-sm text-on-surface">F-1 Student Visa • CPT/OPT sponsorship accepted</div>
+</label>
+<label class="flex items-center gap-space-sm p-space-sm rounded bg-surface-bright hover:bg-surface-container cursor-pointer transition-colors">
+<input class="accent-primary" name="auth-choice" type="radio" value="U.S. Citizen or Permanent Resident (Green Card)"/>
+<div class="font-body-sm text-body-sm text-on-surface">U.S. Citizen / Permanent Resident only</div>
+</label>
+<label class="flex items-center gap-space-sm p-space-sm rounded bg-surface-bright hover:bg-surface-container cursor-pointer transition-colors">
+<input class="accent-primary" name="auth-choice" type="radio" value="Direct Employer Sponsorship Required (H-1B/O-1)"/>
+<div class="font-body-sm text-body-sm text-on-surface">Direct corporate sponsorship required</div>
+</label>
+</div>
+<div class="flex justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-sm rounded bg-surface-container font-label-md text-label-md text-on-surface-variant" onclick="toggleAuthModal()" type="button">Cancel</button>
+<button class="px-space-md py-space-sm rounded bg-primary-container text-on-primary font-label-md text-label-md" onclick="applyAuthSelection()" type="button">Apply Tag</button>
+</div>
+</div>
+</div>
+<!-- Micro-Interactions and Inline Editing Scripts -->
+<script>
+    function toggleAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function applyAuthSelection() {
+      const selected = document.querySelector('input[name="auth-choice"]:checked');
+      if (selected) {
+        const input = document.getElementById('f-auth');
+        input.value = selected.value;
+        input.classList.remove('text-secondary');
+        input.classList.add('text-primary', 'font-medium');
+        showSavedIndicator();
+      }
+      toggleAuthModal();
+    }
+
+    function showSavedIndicator() {
+      const indicator = document.getElementById('saved-state-indicator');
+      if (indicator) {
+        indicator.classList.remove('hidden');
+        indicator.classList.add('flex');
+        setTimeout(() => {
+          indicator.classList.add('hidden');
+          indicator.classList.remove('flex');
+        }, 2400);
+      }
+    }
+
+    // Attach listeners to editable fields
+    document.querySelectorAll('#extraction-form input, #extraction-form select, #extraction-form textarea').forEach(el => {
+      el.addEventListener('input', () => {
+        showSavedIndicator();
+      });
+      el.addEventListener('focus', () => {
+        el.parentElement.classList.add('bg-surface-container-low');
+      });
+      el.addEventListener('blur', () => {
+        el.parentElement.classList.remove('bg-surface-container-low');
+      });
+    });
+
+    function resetDefaults() {
+      document.getElementById('f-title').value = "Google STEP Internship — Summer 2026";
+      document.getElementById('f-org').value = "Google";
+      document.getElementById('f-category').value = "internship";
+      document.getElementById('f-deadline').value = "November 14, 2025 (11:59 PM PST)";
+      document.getElementById('f-comp').value = "$8,500/month + Housing Stipend";
+      document.getElementById('f-location').value = "Mountain View, CA / Hybrid (Campus Cohort)";
+      document.getElementById('f-eligibility').value = "1st or 2nd year undergraduate student currently enrolled in Computer Science or related STEM disciplines.";
+      document.getElementById('f-auth').value = "Requires clarification upon portal access • Inquired with ISO Advisor";
+      document.getElementById('f-docs').value = "Resume/CV, Unofficial Academic Transcript, 2 Short Answer Responses";
+      document.getElementById('f-link').value = "https://careers.google.com/students/step";
+      showSavedIndicator();
+    }
+
+    // Approve Button interaction
+    document.getElementById('btn-approve').addEventListener('click', function() {
+      const originalText = this.innerHTML;
+      this.innerHTML = '<span class="material-symbols-outlined text-[17px] animate-spin">refresh</span><span>Indexing Opportunity...</span>';
+      setTimeout(() => {
+        this.innerHTML = '<span class="material-symbols-outlined text-[17px]">done_all</span><span>Successfully Indexed!</span>';
+        this.classList.remove('bg-primary-container');
+        this.classList.add('bg-surface-tint');
+      }, 700);
+    });
+
+    // Reject Button interaction
+    document.getElementById('btn-reject').addEventListener('click', function() {
+      if (confirm('Discard this extracted draft? The original capture will remain archived in your raw source ledger.')) {
+        window.history.back();
+      }
+    });
+  </script>
+</div></main></div></body></html>

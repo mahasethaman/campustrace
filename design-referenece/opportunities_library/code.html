@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#2d4a3b","surface-tint":"#476555","primary":"#163326","secondary-fixed-dim":"#fcb799","background":"#f5fbf4","on-secondary-fixed":"#341001","tertiary-fixed-dim":"#c2c8c2","inverse-on-surface":"#ecf2ec","surface-container":"#eaefe9","on-secondary-container":"#7a4730","tertiary":"#29302c","surface-bright":"#f5fbf4","secondary":"#865139","on-background":"#171d19","on-tertiary-container":"#adb3ae","outline":"#727973","surface-variant":"#dee4de","on-secondary-fixed-variant":"#6a3a24","on-tertiary-fixed-variant":"#424844","surface-container-low":"#eff5ef","surface":"#f5fbf4","tertiary-container":"#404642","secondary-container":"#ffb99b","inverse-surface":"#2c322e","on-surface-variant":"#424844","on-error":"#ffffff","surface-container-lowest":"#ffffff","tertiary-fixed":"#dee4de","on-primary":"#ffffff","outline-variant":"#c2c8c2","surface-dim":"#d6dcd5","on-primary-fixed-variant":"#304d3e","on-error-container":"#93000a","surface-container-high":"#e4eae3","on-secondary":"#ffffff","surface-container-highest":"#dee4de","on-primary-container":"#99b9a5","error":"#ba1a1a","inverse-primary":"#adceba","secondary-fixed":"#ffdbcd","on-primary-fixed":"#032014","on-tertiary-fixed":"#171d19","error-container":"#ffdad6","primary-fixed-dim":"#adceba","primary-fixed":"#c9ead6","on-surface":"#171d19","on-tertiary":"#ffffff"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"gutter":"1.5rem","space-xl":"2.5rem","margin":"2.5rem","space-md":"1rem","space-lg":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem"},fontFamily:{"label-md":["Inter"],"headline-md":["Newsreader"],"display":["Newsreader"],"headline-sm":["Inter"],"body-lg":["Inter"],"body-sm":["Inter"],"label-sm":["Inter"],"mono-data":["JetBrains Mono"],"body-md":["Inter"],"headline-lg":["Newsreader"]},fontSize:{"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"500"}],"display":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"400"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"mono-data":["12px",{"lineHeight":"16px","letterSpacing":"0","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-low border-r border-outline-variant z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm border-b border-outline-variant"><span class="material-symbols-outlined text-primary text-[22px]">auto_stories</span><span class="font-headline-md text-headline-md font-medium tracking-tight text-on-surface">CampusTrace</span></div><div class="px-space-md pt-space-lg pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Desk &amp; Intelligence</span></div><nav class="px-space-sm space-y-space-xs flex flex-col" data-active-classes="bg-surface-container-highest text-on-surface font-semibold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="overview" href="#"><span class="material-symbols-outlined text-[19px]">dashboard</span><span>Overview</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="my-inbox" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[19px]">inbox</span><span>My Inbox</span></div><span class="font-mono-data text-mono-data px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-medium">3</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded transition-colors bg-surface-container-highest text-on-surface font-semibold" data-path="opportunities" href="#"><span class="material-symbols-outlined text-[19px]">travel_explore</span><span>Opportunities</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="applications" href="#"><span class="material-symbols-outlined text-[19px]">description</span><span>Applications</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="tasks-and-deadlines" href="#"><span class="material-symbols-outlined text-[19px]">checklist</span><span>Tasks &amp; Deadlines</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="calendar" href="#"><span class="material-symbols-outlined text-[19px]">calendar_today</span><span>Calendar</span></a></nav></div><div class="border-t border-outline-variant p-space-sm bg-surface-container-low"><div class="px-space-sm py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Scholarly Record</span></div><nav class="space-y-space-xs flex flex-col" data-active-classes="bg-surface-container-highest text-on-surface font-semibold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="student-profile" href="#"><span class="material-symbols-outlined text-[19px]">account_box</span><span>Student Profile</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[19px]">tune</span><span>Settings</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="help" href="#"><span class="material-symbols-outlined text-[19px]">help_outline</span><span>Help</span></a></nav><div class="mt-space-sm pt-space-sm border-t border-outline-variant px-space-sm flex items-center justify-between text-on-surface-variant"><span class="font-mono-data text-mono-data text-outline">v2.4 · Academic</span><span class="material-symbols-outlined text-[16px] text-outline">verified</span></div></div></aside><div class="pl-60 min-h-screen flex flex-col"><header class="fixed top-0 left-60 right-0 h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-40 px-margin flex items-center justify-between gap-space-lg"><div class="flex-1 max-w-lg"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-outline text-[18px]">search</span><input class="w-full h-9 pl-10 pr-space-md bg-surface-container-lowest border border-outline-variant rounded font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-colors" placeholder="Search grants, fellowships, labs, archives (Press / to focus)..." type="text"/></div></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs px-space-md h-9 bg-primary-container text-on-primary rounded font-label-md text-label-md hover:bg-primary transition-colors focus:ring-1 focus:ring-primary" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>+ Quick Capture</span></button><button aria-label="Notifications" class="w-9 h-9 flex items-center justify-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-secondary"></span></button><div class="h-5 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm"><div class="text-right hidden sm:block"><div class="font-label-md text-label-md text-on-surface font-medium leading-tight">Eleni Vance</div><div class="font-label-sm text-label-sm text-outline">Fellow · Comparative Lit</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface flex-1 px-margin py-space-xl"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Academic Context Ribbon -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div class="space-y-space-xs max-w-3xl">
+<div class="flex items-center gap-space-xs text-outline font-mono-data text-mono-data uppercase tracking-wider">
+<span>Curated Index</span>
+<span>/</span>
+<span class="text-primary-container font-medium">Scholastic Registry 2025–2026</span>
+<span>/</span>
+<span class="inline-flex items-center gap-1 text-secondary font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 3 Urgent Deadlines
+        </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Opportunities Library</h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Curated fellowships, research labs, internships, and scholarships matched against your academic profile.
+      </p>
+</div>
+<!-- Quick Archival Metric Lockup -->
+<div class="flex items-center gap-space-sm bg-surface-container px-space-md py-space-sm rounded-lg shadow-sm">
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Match Quality</div>
+<div class="font-mono-data text-mono-data text-primary-container font-semibold">94.8% Academic Concordance</div>
+</div>
+<div class="w-7 h-7 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[17px]">verified</span>
+</div>
+</div>
+</div>
+<!-- Primary Stage Selector & Metrics Banner -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md mb-space-md">
+<!-- Sub-navigation Tabs -->
+<div class="lg:col-span-8 flex items-center gap-space-xs bg-surface-container-low p-1.5 rounded-xl shadow-sm">
+<button class="tab-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-surface-container-lowest text-primary shadow-sm font-semibold transition-all flex items-center gap-space-xs" data-filter="all" type="button">
+<span>All</span>
+<span class="font-mono-data text-[11px] px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface">24</span>
+</button>
+<button class="tab-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all flex items-center gap-space-xs" data-filter="saved" type="button">
+<span>Saved</span>
+<span class="font-mono-data text-[11px] px-1.5 py-0.5 rounded-full bg-surface-container text-outline">12</span>
+</button>
+<button class="tab-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all flex items-center gap-space-xs" data-filter="consideration" type="button">
+<span>Under Consideration</span>
+<span class="font-mono-data text-[11px] px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold">6</span>
+</button>
+<button class="tab-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all flex items-center gap-space-xs" data-filter="applied" type="button">
+<span>Applied</span>
+<span class="font-mono-data text-[11px] px-1.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-medium">6</span>
+</button>
+</div>
+<!-- Editorial Progress Capsule -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-space-sm px-space-md flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<svg class="w-9 h-9 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="72, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div>
+<div class="font-label-sm text-label-sm text-outline leading-tight">Winter '25 Cycle</div>
+<div class="font-label-md text-label-md text-on-surface font-medium">18 of 24 Audited</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-mono-data text-[11px] text-secondary font-medium tracking-tight bg-secondary-fixed/50 px-2 py-0.5 rounded">
+          Cycle Peak: Nov 30
+        </span>
+</div>
+</div>
+</div>
+<!-- Editorial Search & Refinement Control Matrix -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm mb-space-md">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Search Input Container -->
+<div class="relative flex-1 min-w-[280px]">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full h-10 pl-10 pr-space-md bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest transition-colors shadow-inner" id="opportunity-search" placeholder="Search by title, organization, keywords, or location (e.g. 'Zurich', 'Rhodes', 'Research')..." type="text"/>
+</div>
+<!-- Filters & View Options -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<!-- Category Filter -->
+<div class="relative inline-block">
+<select class="h-10 pl-space-sm pr-8 bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg appearance-none cursor-pointer focus:outline-none hover:bg-surface-container transition-colors" id="filter-category">
+<option value="all">Category: All</option>
+<option value="Internship">Internships</option>
+<option value="Research">Research &amp; Labs</option>
+<option value="Fellowship">Fellowships</option>
+<option value="Scholarship">Scholarships</option>
+<option value="Hackathon">Hackathons</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[16px] text-outline">expand_more</span>
+</div>
+<!-- Eligibility Filter -->
+<div class="relative inline-block">
+<select class="h-10 pl-space-sm pr-8 bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg appearance-none cursor-pointer focus:outline-none hover:bg-surface-container transition-colors" id="filter-eligibility">
+<option value="all">Eligibility: All</option>
+<option value="likely">Likely Eligible</option>
+<option value="endorsement">Requires Endorsement</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[16px] text-outline">expand_more</span>
+</div>
+<!-- Timeline Filter -->
+<div class="relative inline-block">
+<select class="h-10 pl-space-sm pr-8 bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg appearance-none cursor-pointer focus:outline-none hover:bg-surface-container transition-colors" id="filter-deadline">
+<option value="all">Timeline: All</option>
+<option value="7days">Next 7 Days</option>
+<option value="month">This Month</option>
+<option value="quarter">Next 3 Months</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[16px] text-outline">expand_more</span>
+</div>
+<div class="w-px h-6 bg-surface-variant mx-space-xs hidden sm:block"></div>
+<!-- Sort Select -->
+<div class="relative inline-block">
+<select class="h-10 pl-space-sm pr-8 bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg appearance-none cursor-pointer focus:outline-none hover:bg-surface-container transition-colors" id="sort-select">
+<option value="deadline-asc">Deadline: Soonest first</option>
+<option value="deadline-desc">Deadline: Furthest out</option>
+<option value="urgency">Urgency / Priority</option>
+<option value="title">Alphabetical (A-Z)</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[16px] text-outline">swap_vert</span>
+</div>
+<!-- Density / Layout Switchers -->
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button aria-label="Table View" class="w-8 h-8 rounded flex items-center justify-center bg-surface-container-lowest text-primary shadow-sm transition-all" id="view-table-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">table_rows</span>
+</button>
+<button aria-label="Grid View" class="w-8 h-8 rounded flex items-center justify-center text-outline hover:text-on-surface transition-all" id="view-grid-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Active Filter Ribbon / Academic Tags -->
+<div class="flex items-center gap-space-xs mt-space-md pt-space-sm text-outline font-label-sm text-label-sm">
+<span class="uppercase tracking-wider">Filtered By:</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface font-mono-data text-mono-data">
+        Major: Comp Lit &amp; CS <button class="hover:text-error">×</button>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface font-mono-data text-mono-data">
+        Cycle: 2025/2026 <button class="hover:text-error">×</button>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface font-mono-data text-mono-data">
+        Fully Funded Preferred <button class="hover:text-error">×</button>
+</span>
+<button class="ml-space-xs text-primary-container hover:underline font-label-sm">Reset Criteria</button>
+</div>
+</div>
+<!-- View 1: Primary Structured Register / Table View -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-200" id="table-container">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-md px-space-md w-12 text-center">
+<span class="material-symbols-outlined text-[16px] text-outline">bookmark</span>
+</th>
+<th class="py-space-md px-space-md">Opportunity &amp; Institution</th>
+<th class="py-space-md px-space-md">Deadline &amp; Urgency</th>
+<th class="py-space-md px-space-md">Scholastic Eligibility</th>
+<th class="py-space-md px-space-md">Pipeline Status</th>
+<th class="py-space-md px-space-md text-right pr-space-lg">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-transparent" id="opportunity-rows">
+<!-- Row 1: Google STEP -->
+<tr class="opportunity-row hover:bg-surface-container-low/70 transition-colors group cursor-pointer" data-category="Internship" data-days="2" data-eligible="likely" data-status="consideration">
+<td class="py-space-md px-space-md text-center">
+<button class="bookmark-btn text-outline group-hover:text-secondary transition-colors" title="Bookmark opportunity" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center font-display text-primary font-medium flex-shrink-0 text-lg">
+                  G
+                </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary-container transition-colors">Google STEP Internship</span>
+<span class="material-symbols-outlined text-[15px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Google</span>
+<span class="text-outline">•</span>
+<span>Mountain View, CA</span>
+<span class="text-outline">•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-mono-data text-[11px] text-outline uppercase tracking-wider">Internship</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<span class="font-mono-data text-mono-data text-on-surface font-medium">Nov 14, 2025</span>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold animate-pulse">
+                  Urgent · In 2 days
+                </span>
+</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">Rolling Review Pipeline</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Likely Eligible
+              </span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-fixed/40 text-on-secondary-container font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Under Consideration
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right pr-space-lg whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+                  View Dossier
+                </button>
+<button class="px-space-sm py-1.5 rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">add_task</span>
+<span>Track</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: DAAD RISE -->
+<tr class="opportunity-row hover:bg-surface-container-low/70 transition-colors group cursor-pointer bg-surface-container-lowest" data-category="Research" data-days="5" data-eligible="likely" data-status="saved">
+<td class="py-space-md px-space-md text-center">
+<button class="bookmark-btn text-secondary" title="Bookmarked" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center font-display text-primary font-medium flex-shrink-0 text-lg">
+                  D
+                </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary-container transition-colors">DAAD RISE Germany Research</span>
+<span class="material-symbols-outlined text-[15px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">DAAD</span>
+<span class="text-outline">•</span>
+<span>Heidelberg &amp; Munich, Germany</span>
+<span class="text-outline">•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-mono-data text-[11px] text-outline uppercase tracking-wider">Research Fellowship</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<span class="font-mono-data text-mono-data text-on-surface font-medium">Nov 30, 2025</span>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-secondary-fixed/80 text-on-secondary-fixed font-semibold">
+                  Due soon · 5 days
+                </span>
+</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">Stipend &amp; Housing Covered</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Likely Eligible
+              </span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                Saved in Registry
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right pr-space-lg whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+                  View Dossier
+                </button>
+<button class="px-space-sm py-1.5 rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">add_task</span>
+<span>Track</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Rhodes Scholarship -->
+<tr class="opportunity-row hover:bg-surface-container-low/70 transition-colors group cursor-pointer" data-category="Scholarship" data-days="18" data-eligible="endorsement" data-status="consideration">
+<td class="py-space-md px-space-md text-center">
+<button class="bookmark-btn text-outline group-hover:text-secondary transition-colors" title="Bookmark opportunity" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center font-display text-primary font-medium flex-shrink-0 text-lg">
+                  R
+                </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary-container transition-colors">Rhodes Scholarship</span>
+<span class="material-symbols-outlined text-[15px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Rhodes Trust</span>
+<span class="text-outline">•</span>
+<span>Oxford, United Kingdom</span>
+<span class="text-outline">•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-mono-data text-[11px] text-outline uppercase tracking-wider">Postgraduate Grant</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<span class="font-mono-data text-mono-data text-on-surface font-medium">Dec 01, 2025</span>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant font-medium">
+                  In 18 days
+                </span>
+</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">Full Tuition + £19,000 Stipend</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                Requires Dean Endorsement
+              </span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-fixed/40 text-on-secondary-container font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Under Consideration
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right pr-space-lg whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+                  View Dossier
+                </button>
+<button class="px-space-sm py-1.5 rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">add_task</span>
+<span>Track</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: ETH Zurich Summer Research -->
+<tr class="opportunity-row hover:bg-surface-container-low/70 transition-colors group cursor-pointer" data-category="Research" data-days="24" data-eligible="likely" data-status="applied">
+<td class="py-space-md px-space-md text-center">
+<button class="bookmark-btn text-secondary" title="Bookmarked" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center font-display text-primary font-medium flex-shrink-0 text-lg">
+                  E
+                </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary-container transition-colors">ETH Zurich Summer Research Fellowship</span>
+<span class="material-symbols-outlined text-[15px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">ETH Zurich</span>
+<span class="text-outline">•</span>
+<span>Zurich, Switzerland</span>
+<span class="text-outline">•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-mono-data text-[11px] text-outline uppercase tracking-wider">Research Lab</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<span class="font-mono-data text-mono-data text-on-surface font-medium">Dec 15, 2025</span>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant font-medium">
+                  In 24 days
+                </span>
+</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">Faculty Sponsor Assigned</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Likely Eligible
+              </span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px] text-primary">done_all</span>
+                Applied (Packet v3)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right pr-space-lg whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+                  Review Submission
+                </button>
+<button class="px-space-sm py-1.5 rounded bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center gap-1 cursor-default" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Tracked</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: TreeHacks 2026 -->
+<tr class="opportunity-row hover:bg-surface-container-low/70 transition-colors group cursor-pointer" data-category="Hackathon" data-days="52" data-eligible="likely" data-status="saved">
+<td class="py-space-md px-space-md text-center">
+<button class="bookmark-btn text-outline group-hover:text-secondary transition-colors" title="Bookmark opportunity" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center font-display text-primary font-medium flex-shrink-0 text-lg">
+                  T
+                </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary-container transition-colors">TreeHacks 2026</span>
+<span class="material-symbols-outlined text-[15px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Stanford University</span>
+<span class="text-outline">•</span>
+<span>Stanford, CA</span>
+<span class="text-outline">•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-mono-data text-[11px] text-outline uppercase tracking-wider">Collegiate Hackathon</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<span class="font-mono-data text-mono-data text-on-surface font-medium">Jan 10, 2026</span>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant font-medium">
+                  52 days remaining
+                </span>
+</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">Travel Grants Available</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Likely Eligible
+              </span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                Saved in Registry
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right pr-space-lg whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+                  View Dossier
+                </button>
+<button class="px-space-sm py-1.5 rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">add_task</span>
+<span>Track</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: UN Millennium Fellowship -->
+<tr class="opportunity-row hover:bg-surface-container-low/70 transition-colors group cursor-pointer" data-category="Fellowship" data-days="70" data-eligible="likely" data-status="awaiting">
+<td class="py-space-md px-space-md text-center">
+<button class="bookmark-btn text-outline group-hover:text-secondary transition-colors" title="Bookmark opportunity" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center font-display text-primary font-medium flex-shrink-0 text-lg">
+                  U
+                </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary-container transition-colors">UN Millennium Fellowship</span>
+<span class="material-symbols-outlined text-[15px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">United Nations Academic Impact</span>
+<span class="text-outline">•</span>
+<span>Hybrid / Campus Hub</span>
+<span class="text-outline">•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-mono-data text-[11px] text-outline uppercase tracking-wider">Leadership Fellowship</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<span class="font-mono-data text-mono-data text-on-surface font-medium">Jan 28, 2026</span>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant font-medium">
+                  Early Cohort
+                </span>
+</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">Cohort Launch Aug '26</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Likely Eligible
+              </span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-fixed/50 text-on-secondary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+                Awaiting Rec Letter
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right pr-space-lg whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+                  View Dossier
+                </button>
+<button class="px-space-sm py-1.5 rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">add_task</span>
+<span>Track</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7: MITACS Globalink Fellowship -->
+<tr class="opportunity-row hover:bg-surface-container-low/70 transition-colors group cursor-pointer" data-category="Research" data-days="95" data-eligible="likely" data-status="consideration">
+<td class="py-space-md px-space-md text-center">
+<button class="bookmark-btn text-outline group-hover:text-secondary transition-colors" title="Bookmark opportunity" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center font-display text-primary font-medium flex-shrink-0 text-lg">
+                  M
+                </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary-container transition-colors">MITACS Globalink Fellowship</span>
+<span class="material-symbols-outlined text-[15px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Mitacs</span>
+<span class="text-outline">•</span>
+<span>Multiple Universities, Canada</span>
+<span class="text-outline">•</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-mono-data text-[11px] text-outline uppercase tracking-wider">Research Internship</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<span class="font-mono-data text-mono-data text-on-surface font-medium">Feb 20, 2026</span>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant font-medium">
+                  Next Cycle
+                </span>
+</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">12-Week Placement + Airfare</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Likely Eligible
+              </span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-fixed/40 text-on-secondary-container font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Under Consideration
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right pr-space-lg whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+                  View Dossier
+                </button>
+<button class="px-space-sm py-1.5 rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">add_task</span>
+<span>Track</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Editorial Table Pagination & Index Metadata -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm text-outline font-label-sm text-label-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-data text-mono-data">Index Display: 1–7 of 24 listings</span>
+<span>•</span>
+<span>Sync Source: Global Fellowships Registry</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md hover:bg-surface-container disabled:opacity-40" disabled="" type="button">Previous</button>
+<span class="px-2 py-1 font-mono-data text-mono-data bg-primary-container text-on-primary rounded">1</span>
+<span class="px-2 py-1 font-mono-data text-mono-data hover:bg-surface-container rounded cursor-pointer">2</span>
+<span class="px-2 py-1 font-mono-data text-mono-data hover:bg-surface-container rounded cursor-pointer">3</span>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container" type="button">Next Page</button>
+</div>
+</div>
+</div>
+<!-- View 2: Alternative Grid Representation (Toggled on view switch) -->
+<div class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md transition-all duration-200" id="grid-container">
+<!-- Grid Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-all group">
+<div>
+<div class="flex items-center justify-between gap-space-xs mb-space-sm">
+<span class="px-2 py-0.5 rounded font-mono-data text-[11px] bg-secondary-fixed text-on-secondary-fixed font-semibold">
+            Due in 2 days
+          </span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Internship</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary-container transition-colors leading-snug">Google STEP Internship</h3>
+<p class="font-body-sm text-body-sm text-outline mt-1">Google • Mountain View, CA</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-md line-clamp-2">
+          Development program for undergraduate students with historical underrepresentation in computer science.
+        </p>
+</div>
+<div class="mt-space-lg pt-space-md border-t border-transparent bg-surface-container-low/50 -mx-space-lg -mb-space-lg p-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Likely Eligible
+        </span>
+<button class="px-space-sm py-1 bg-primary-container text-on-primary font-label-md text-label-md rounded">Details</button>
+</div>
+</div>
+<!-- Grid Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-all group">
+<div>
+<div class="flex items-center justify-between gap-space-xs mb-space-sm">
+<span class="px-2 py-0.5 rounded font-mono-data text-[11px] bg-secondary-fixed/80 text-on-secondary-fixed font-semibold">
+            Due in 5 days
+          </span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Research Fellowship</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary-container transition-colors leading-snug">DAAD RISE Germany Research</h3>
+<p class="font-body-sm text-body-sm text-outline mt-1">DAAD • Germany</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-md line-clamp-2">
+          Summer internships at top German research institutions and universities with full monthly scholarship support.
+        </p>
+</div>
+<div class="mt-space-lg pt-space-md bg-surface-container-low/50 -mx-space-lg -mb-space-lg p-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-medium">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Likely Eligible
+        </span>
+<button class="px-space-sm py-1 bg-primary-container text-on-primary font-label-md text-label-md rounded">Details</button>
+</div>
+</div>
+<!-- Grid Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-all group">
+<div>
+<div class="flex items-center justify-between gap-space-xs mb-space-sm">
+<span class="px-2 py-0.5 rounded font-mono-data text-[11px] bg-surface-container text-on-surface font-semibold">
+            In 18 days
+          </span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Scholarship</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary-container transition-colors leading-snug">Rhodes Scholarship</h3>
+<p class="font-body-sm text-body-sm text-outline mt-1">Rhodes Trust • Oxford, UK</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-md line-clamp-2">
+          Global postgraduate awards providing all university and college fees plus living stipend at Oxford University.
+        </p>
+</div>
+<div class="mt-space-lg pt-space-md bg-surface-container-low/50 -mx-space-lg -mb-space-lg p-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[14px]">warning</span> Needs Endorsement
+        </span>
+<button class="px-space-sm py-1 bg-primary-container text-on-primary font-label-md text-label-md rounded">Details</button>
+</div>
+</div>
+</div>
+<!-- Academic Spotlight Dossier: Context Panel for Desktop Split Reference -->
+<div class="mt-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Faculty Advisory Note -->
+<div class="lg:col-span-8 bg-surface-container-low rounded-xl p-space-lg flex flex-col sm:flex-row gap-space-md items-start">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Department Advisor Notice</span>
+<span class="text-outline">•</span>
+<span class="font-mono-data text-mono-data text-primary-container">Dr. Marion Thorne</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Institutional Letters for Nov/Dec Deadlines</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          The Dean's Fellowship Office requires all draft personal statements for the <strong class="text-on-surface">Rhodes Scholarship</strong> and foreign travel waivers for <strong class="text-on-surface">DAAD RISE</strong> to be lodged in the portal 10 days before final deadline. Review your letters of recommendation before tracking.
+        </p>
+</div>
+</div>
+<!-- Quick Archival Capture Capsule -->
+<div class="lg:col-span-4 bg-primary text-on-primary rounded-xl p-space-lg flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-primary-container">Archival Sync</span>
+<span class="material-symbols-outlined text-[18px] text-on-primary-container">auto_stories</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm mt-space-xs leading-snug">Found an unlisted call for papers or grant?</h4>
+<p class="font-body-sm text-body-sm text-on-primary-container mt-1">
+          Ingest via university syllabus link or PDF prospectus for instant eligibility parsing.
+        </p>
+</div>
+<button class="mt-space-md w-full py-2 bg-surface-container-lowest text-primary rounded font-label-md text-label-md hover:bg-surface-bright transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">file_upload</span>
+<span>Parse External Grant</span>
+</button>
+</div>
+</div>
+<!-- Interactive Client Behavior for Filter & View Switching -->
+<script>
+    (function initOpportunityLibrary() {
+      // Toggle table vs grid view
+      const tableBtn = document.getElementById('view-table-btn');
+      const gridBtn = document.getElementById('view-grid-btn');
+      const tableContainer = document.getElementById('table-container');
+      const gridContainer = document.getElementById('grid-container');
+
+      if (tableBtn && gridBtn && tableContainer && gridContainer) {
+        tableBtn.addEventListener('click', () => {
+          tableContainer.classList.remove('hidden');
+          gridContainer.classList.add('hidden');
+          tableBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          tableBtn.classList.remove('text-outline');
+          gridBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          gridBtn.classList.add('text-outline');
+        });
+
+        gridBtn.addEventListener('click', () => {
+          gridContainer.classList.remove('hidden');
+          tableContainer.classList.add('hidden');
+          gridBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          gridBtn.classList.remove('text-outline');
+          tableBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          tableBtn.classList.add('text-outline');
+        });
+      }
+
+      // Quick Sub-navigation tabs
+      const tabs = document.querySelectorAll('.tab-btn');
+      const rows = document.querySelectorAll('.opportunity-row');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-semibold');
+          tab.classList.remove('text-on-surface-variant');
+
+          const filterVal = tab.getAttribute('data-filter');
+          rows.forEach(row => {
+            if (filterVal === 'all') {
+              row.style.display = '';
+            } else if (filterVal === 'saved') {
+              row.style.display = row.getAttribute('data-status') === 'saved' ? '' : 'none';
+            } else if (filterVal === 'consideration') {
+              row.style.display = row.getAttribute('data-status') === 'consideration' ? '' : 'none';
+            } else if (filterVal === 'applied') {
+              row.style.display = row.getAttribute('data-status') === 'applied' ? '' : 'none';
+            }
+          });
+        });
+      });
+
+      // Quick Bookmark toggle
+      const bookmarkButtons = document.querySelectorAll('.bookmark-btn');
+      bookmarkButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const isFilled = icon.style.fontVariationSettings?.includes("'FILL' 1");
+          if (isFilled) {
+            icon.style.fontVariationSettings = "'FILL' 0";
+            btn.classList.remove('text-secondary');
+            btn.classList.add('text-outline');
+          } else {
+            icon.style.fontVariationSettings = "'FILL' 1";
+            btn.classList.add('text-secondary');
+            btn.classList.remove('text-outline');
+          }
+        });
+      });
+
+      // Interactive Search Filter
+      const searchInput = document.getElementById('opportunity-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          const query = e.target.value.toLowerCase().trim();
+          rows.forEach(row => {
+            const textContent = row.textContent.toLowerCase();
+            row.style.display = textContent.includes(query) ? '' : 'none';
+          });
+        });
+      }
+
+      // Category Dropdown Filter
+      const categoryFilter = document.getElementById('filter-category');
+      if (categoryFilter) {
+        categoryFilter.addEventListener('change', (e) => {
+          const cat = e.target.value;
+          rows.forEach(row => {
+            if (cat === 'all') {
+              row.style.display = '';
+            } else {
+              const rowCat = row.getAttribute('data-category');
+              row.style.display = (rowCat && rowCat.toLowerCase().includes(cat.toLowerCase())) ? '' : 'none';
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

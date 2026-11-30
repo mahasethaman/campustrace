@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#2d4a3b","surface-tint":"#476555","primary":"#163326","secondary-fixed-dim":"#fcb799","background":"#f5fbf4","on-secondary-fixed":"#341001","tertiary-fixed-dim":"#c2c8c2","inverse-on-surface":"#ecf2ec","surface-container":"#eaefe9","on-secondary-container":"#7a4730","tertiary":"#29302c","surface-bright":"#f5fbf4","secondary":"#865139","on-background":"#171d19","on-tertiary-container":"#adb3ae","outline":"#727973","surface-variant":"#dee4de","on-secondary-fixed-variant":"#6a3a24","on-tertiary-fixed-variant":"#424844","surface-container-low":"#eff5ef","surface":"#f5fbf4","tertiary-container":"#404642","secondary-container":"#ffb99b","inverse-surface":"#2c322e","on-surface-variant":"#424844","on-error":"#ffffff","surface-container-lowest":"#ffffff","tertiary-fixed":"#dee4de","on-primary":"#ffffff","outline-variant":"#c2c8c2","surface-dim":"#d6dcd5","on-primary-fixed-variant":"#304d3e","on-error-container":"#93000a","surface-container-high":"#e4eae3","on-secondary":"#ffffff","surface-container-highest":"#dee4de","on-primary-container":"#99b9a5","error":"#ba1a1a","inverse-primary":"#adceba","secondary-fixed":"#ffdbcd","on-primary-fixed":"#032014","on-tertiary-fixed":"#171d19","error-container":"#ffdad6","primary-fixed-dim":"#adceba","primary-fixed":"#c9ead6","on-surface":"#171d19","on-tertiary":"#ffffff"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"gutter":"1.5rem","space-xl":"2.5rem","margin":"2.5rem","space-md":"1rem","space-lg":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem"},fontFamily:{"label-md":["Inter"],"headline-md":["Newsreader"],"display":["Newsreader"],"headline-sm":["Inter"],"body-lg":["Inter"],"body-sm":["Inter"],"label-sm":["Inter"],"mono-data":["JetBrains Mono"],"body-md":["Inter"],"headline-lg":["Newsreader"]},fontSize:{"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"500"}],"display":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"400"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"mono-data":["12px",{"lineHeight":"16px","letterSpacing":"0","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-low border-r border-outline-variant z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm border-b border-outline-variant"><span class="material-symbols-outlined text-primary text-[22px]">auto_stories</span><span class="font-headline-md text-headline-md font-medium tracking-tight text-on-surface">CampusTrace</span></div><div class="px-space-md pt-space-lg pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Desk &amp; Intelligence</span></div><nav class="px-space-sm space-y-space-xs flex flex-col" data-active-classes="bg-surface-container-highest text-on-surface font-semibold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="overview" href="#"><span class="material-symbols-outlined text-[19px]">dashboard</span><span>Overview</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="my-inbox" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[19px]">inbox</span><span>My Inbox</span></div><span class="font-mono-data text-mono-data px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-medium">3</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="opportunities" href="#"><span class="material-symbols-outlined text-[19px]">travel_explore</span><span>Opportunities</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded transition-colors bg-surface-container-highest text-on-surface font-semibold" data-path="applications" href="#"><span class="material-symbols-outlined text-[19px]">description</span><span>Applications</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="tasks-and-deadlines" href="#"><span class="material-symbols-outlined text-[19px]">checklist</span><span>Tasks &amp; Deadlines</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="calendar" href="#"><span class="material-symbols-outlined text-[19px]">calendar_today</span><span>Calendar</span></a></nav></div><div class="border-t border-outline-variant p-space-sm bg-surface-container-low"><div class="px-space-sm py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Scholarly Record</span></div><nav class="space-y-space-xs flex flex-col" data-active-classes="bg-surface-container-highest text-on-surface font-semibold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="student-profile" href="#"><span class="material-symbols-outlined text-[19px]">account_box</span><span>Student Profile</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[19px]">tune</span><span>Settings</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="help" href="#"><span class="material-symbols-outlined text-[19px]">help_outline</span><span>Help</span></a></nav><div class="mt-space-sm pt-space-sm border-t border-outline-variant px-space-sm flex items-center justify-between text-on-surface-variant"><span class="font-mono-data text-mono-data text-outline">v2.4 · Academic</span><span class="material-symbols-outlined text-[16px] text-outline">verified</span></div></div></aside><div class="pl-60 min-h-screen flex flex-col"><header class="fixed top-0 left-60 right-0 h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-40 px-margin flex items-center justify-between gap-space-lg"><div class="flex-1 max-w-lg"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-outline text-[18px]">search</span><input class="w-full h-9 pl-10 pr-space-md bg-surface-container-lowest border border-outline-variant rounded font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-colors" placeholder="Search grants, fellowships, labs, archives (Press / to focus)..." type="text"/></div></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs px-space-md h-9 bg-primary-container text-on-primary rounded font-label-md text-label-md hover:bg-primary transition-colors focus:ring-1 focus:ring-primary" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>+ Quick Capture</span></button><button aria-label="Notifications" class="w-9 h-9 flex items-center justify-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-secondary"></span></button><div class="h-5 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm"><div class="text-right hidden sm:block"><div class="font-label-md text-label-md text-on-surface font-medium leading-tight">Eleni Vance</div><div class="font-label-sm text-label-sm text-outline">Fellow · Comparative Lit</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface flex-1 px-margin py-space-xl"><div class="flex flex-col w-full">
+<!-- Top Level Editorial Header Strip -->
+<div class="flex flex-col md:flex-row md:items-end justify-between pb-space-lg gap-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-data text-mono-data uppercase tracking-wider text-outline">Registry No. 2026-A</span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="font-mono-data text-mono-data text-secondary">Cohort Archive Active</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg font-normal text-on-surface tracking-tight">Application Tracker</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+        Curated tracking register for fellowships, research residencies, and industrial internships for the ongoing academic term.
+      </p>
+</div>
+<!-- Status Metric Pill & Global CTAs -->
+<div class="flex flex-wrap items-center gap-space-sm self-start md:self-auto">
+<div class="flex items-center gap-space-sm px-space-md py-1.5 rounded bg-surface-container-high text-on-surface text-label-sm font-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>9 Active Applications</span>
+<span class="text-outline">/</span>
+<span class="text-secondary font-medium">3 Deadlines This Month</span>
+<span class="text-outline">/</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant font-normal">62% Avg Readiness</span>
+</div>
+</div>
+</div>
+<!-- Operational Filter Bar & View Mode Control -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md py-space-sm mb-space-lg bg-surface-container-lowest rounded px-space-md shadow-sm">
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Mode Toggle -->
+<div class="inline-flex p-0.5 rounded bg-surface-container-high" role="tablist">
+<button class="flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container-lowest text-on-surface shadow-sm font-label-md text-label-md transition-all" id="btn-kanban-view" onclick="switchView('kanban')">
+<span class="material-symbols-outlined text-[17px] text-primary">view_kanban</span>
+<span>Kanban Board</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" id="btn-list-view" onclick="switchView('list')">
+<span class="material-symbols-outlined text-[17px]">table_rows</span>
+<span>List View</span>
+</button>
+</div>
+<div class="h-4 w-px bg-surface-variant hidden sm:block"></div>
+<!-- Cohort Selector -->
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-outline">history_edu</span>
+<span class="font-mono-data text-mono-data text-on-surface">Spring / Summer 2026 Cycle</span>
+<span class="material-symbols-outlined text-[16px] text-outline cursor-pointer">arrow_drop_down</span>
+</div>
+<!-- Quick Search input -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2 text-outline text-[16px]">filter_list</span>
+<input class="h-7 pl-7 pr-space-sm rounded bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container transition-colors w-48" placeholder="Filter by sponsor or track..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-space-sm justify-end">
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-surface-container-high hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Ledger</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[17px]">add</span>
+<span>+ Add Application</span>
+</button>
+</div>
+</div>
+<!-- Analytical Miniature Progress Bar (Editorial Touch) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md mb-space-lg">
+<div class="p-space-md bg-surface-container-lowest rounded shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Earliest Due</div>
+<div class="font-headline-md text-headline-md text-secondary font-normal mt-0.5">Oct 28</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Microsoft Explore (4 days)</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[20px]">alarm</span>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Letters of Rec</div>
+<div class="font-headline-md text-headline-md text-on-surface font-normal mt-0.5">1 Pending</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Prof. Miller · ETH Zurich</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[20px]">mail</span>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Submitted</div>
+<div class="font-headline-md text-headline-md text-primary font-normal mt-0.5">2 Dossiers</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Stripe, Rhodes Trust</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]">task_alt</span>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Submission Rate</div>
+<div class="font-headline-md text-headline-md text-on-surface font-normal mt-0.5">22.2%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Target: 100% by Dec 15</div>
+</div>
+<!-- Inline Spark Ring SVG -->
+<div class="relative w-10 h-10">
+<svg class="w-10 h-10 -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-surface-container-high" cx="18" cy="18" fill="none" r="14" stroke-width="3"></circle>
+<circle class="stroke-primary-container" cx="18" cy="18" fill="none" r="14" stroke-dasharray="88" stroke-dashoffset="68" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-mono-data text-[10px] text-primary-container font-medium">2/9</span>
+</div>
+</div>
+</div>
+<!-- KANBAN BOARD CONTAINER -->
+<div class="w-full overflow-x-auto pb-space-lg" id="kanban-view">
+<div class="min-w-[1240px] grid grid-cols-5 gap-space-md">
+<!-- Column 1: Researching / Interested -->
+<div class="flex flex-col rounded bg-surface-container-low p-space-sm">
+<!-- Col Header -->
+<div class="flex items-center justify-between px-space-sm py-space-xs mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-label-md text-label-md font-medium text-on-surface">Researching</span>
+</div>
+<span class="font-mono-data text-mono-data px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-medium">2</span>
+</div>
+<div class="flex flex-col gap-space-sm flex-1">
+<!-- Card 1: Google STEP -->
+<div class="bg-surface-container-lowest rounded p-space-md shadow-sm hover:shadow transition-shadow flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono-data text-mono-data uppercase tracking-wider text-outline">Google</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">schedule</span> Nov 14 (Urgent)
+                </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface leading-tight mb-space-xs">STEP Internship</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                First- and second-year undergraduate engineering program focusing on systems development.
+              </p>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex items-center justify-between text-body-sm text-outline">
+<span class="flex items-center gap-1 font-mono-data text-mono-data text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">checklist</span>
+                  3 tasks pending
+                </span>
+<span class="font-label-sm text-label-sm text-outline">Step 1 of 4</span>
+</div>
+<!-- Next Action Box -->
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0 mt-0.5">arrow_forward</span>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Next Required Action</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">Verify CPT work authorization</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Jane Street Focus Fellowship -->
+<div class="bg-surface-container-lowest rounded p-space-md shadow-sm hover:shadow transition-shadow flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono-data text-mono-data uppercase tracking-wider text-outline">Jane Street</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+                  Dec 01
+                </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface leading-tight mb-space-xs">Focus Fellowship</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                Rigorous four-day winter intensive in quantitative disciplines, algorithmic logic, and functional code.
+              </p>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex items-center justify-between text-body-sm text-outline">
+<span class="flex items-center gap-1 font-mono-data text-mono-data text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">checklist</span>
+                  4 tasks pending
+                </span>
+<span class="font-label-sm text-label-sm text-outline">Step 1 of 5</span>
+</div>
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[16px] shrink-0 mt-0.5">arrow_forward</span>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Next Required Action</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">Review coding sample requirements</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 2: Application Started -->
+<div class="flex flex-col rounded bg-surface-container-low p-space-sm">
+<div class="flex items-center justify-between px-space-sm py-space-xs mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md font-medium text-on-surface">In Progress</span>
+</div>
+<span class="font-mono-data text-mono-data px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-medium">2</span>
+</div>
+<div class="flex flex-col gap-space-sm flex-1">
+<!-- Card 1: DAAD RISE Germany -->
+<div class="bg-surface-container-lowest rounded p-space-md shadow-sm hover:shadow transition-shadow flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono-data text-mono-data uppercase tracking-wider text-outline">DAAD</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+                  Nov 30
+                </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface leading-tight mb-space-xs">RISE Germany</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                North American &amp; British undergrad summer research exchange hosted across accredited German universities.
+              </p>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex items-center justify-between text-body-sm text-outline">
+<span class="flex items-center gap-1 font-mono-data text-mono-data text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">checklist</span>
+                  2 tasks pending
+                </span>
+<span class="font-label-sm text-label-sm text-primary-container font-semibold">45% Ready</span>
+</div>
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[16px] shrink-0 mt-0.5">edit_note</span>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Next Required Action</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">Draft 2-page Statement of Purpose</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Microsoft Explore -->
+<div class="bg-surface-container-lowest rounded p-space-md shadow-sm hover:shadow transition-shadow flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono-data text-mono-data uppercase tracking-wider text-outline">Microsoft</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">alarm</span> Oct 28
+                </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface leading-tight mb-space-xs">Explore Internship</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                Rotational program combining Software Engineering and Product Management practice.
+              </p>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex items-center justify-between text-body-sm text-outline">
+<span class="flex items-center gap-1 font-mono-data text-mono-data text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">checklist</span>
+                  2 tasks pending
+                </span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">50% Ready</span>
+</div>
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0 mt-0.5">description</span>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Next Required Action</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">Tailor resume for engineering track</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 3: Awaiting Documents -->
+<div class="flex flex-col rounded bg-surface-container-low p-space-sm">
+<div class="flex items-center justify-between px-space-sm py-space-xs mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-on-secondary-container"></span>
+<span class="font-label-md text-label-md font-medium text-on-surface">Awaiting Docs</span>
+</div>
+<span class="font-mono-data text-mono-data px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-medium">2</span>
+</div>
+<div class="flex flex-col gap-space-sm flex-1">
+<!-- Card 1: ETH Zurich Summer Research -->
+<div class="bg-surface-container-lowest rounded p-space-md shadow-sm hover:shadow transition-shadow flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono-data text-mono-data uppercase tracking-wider text-outline">ETH Zurich</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+                  Dec 15
+                </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface leading-tight mb-space-xs">Student Summer Research</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                Laboratory placement under the Department of Computer Science and Distributed Information Systems.
+              </p>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex items-center justify-between text-body-sm text-outline">
+<span class="flex items-center gap-1 font-mono-data text-mono-data text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">pending_actions</span>
+                  1 pending doc
+                </span>
+<span class="font-label-sm text-label-sm text-outline font-medium">External Hold</span>
+</div>
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[16px] shrink-0 mt-0.5">contact_mail</span>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Next Required Action</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">Request letter from Prof. Miller</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Fulbright US-UK Summer -->
+<div class="bg-surface-container-lowest rounded p-space-md shadow-sm hover:shadow transition-shadow flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono-data text-mono-data uppercase tracking-wider text-outline">Fulbright</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+                  Nov 20
+                </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface leading-tight mb-space-xs">US-UK Summer Institute</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                Cultural and academic 4-week thematic seminar at University College London &amp; Queen's Belfast.
+              </p>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex items-center justify-between text-body-sm text-outline">
+<span class="flex items-center gap-1 font-mono-data text-mono-data text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-outline">checklist</span>
+                  2 tasks pending
+                </span>
+<span class="font-label-sm text-label-sm text-primary-container font-semibold">70% Ready</span>
+</div>
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[16px] shrink-0 mt-0.5">upload_file</span>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Next Required Action</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">Upload official Fall transcript PDF</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 4: Ready to Submit -->
+<div class="flex flex-col rounded bg-surface-container-low p-space-sm">
+<div class="flex items-center justify-between px-space-sm py-space-xs mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md font-medium text-on-surface">Ready to Submit</span>
+</div>
+<span class="font-mono-data text-mono-data px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-semibold">1</span>
+</div>
+<div class="flex flex-col gap-space-sm flex-1">
+<!-- Card 1: NSF REU UW -->
+<div class="bg-surface-container-lowest rounded p-space-md shadow-md flex flex-col justify-between ring-1 ring-primary-container/20">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono-data text-mono-data uppercase tracking-wider text-outline">Univ. of Washington</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">alarm</span> Nov 05
+                </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface leading-tight mb-space-xs">NSF REU: AI &amp; Robotics</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                10-week summer research residency on collaborative robotic manipulation and perceptual feedback loops.
+              </p>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<span class="flex items-center gap-1 font-mono-data text-mono-data text-primary font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+                  All 7 items verified
+                </span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">100%</span>
+</div>
+<!-- Prominent CTA -->
+<button class="w-full h-9 rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Submit via portal</span>
+</button>
+</div>
+</div>
+<!-- Empty slot indicator subtle watermark -->
+<div class="flex-1 rounded p-space-md flex flex-col items-center justify-center text-center bg-surface-container/50">
+<span class="material-symbols-outlined text-outline text-[22px] mb-space-xs">inventory_2</span>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Ready Shelf</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant max-w-[140px] mt-0.5">Finalize letters for Fulbright or DAAD to advance them here</span>
+</div>
+</div>
+</div>
+<!-- Column 5: Submitted & In Review -->
+<div class="flex flex-col rounded bg-surface-container-low p-space-sm">
+<div class="flex items-center justify-between px-space-sm py-space-xs mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md font-medium text-on-surface">Under Review</span>
+</div>
+<span class="font-mono-data text-mono-data px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-medium">2</span>
+</div>
+<div class="flex flex-col gap-space-sm flex-1">
+<!-- Card 1: Stripe University SWE -->
+<div class="bg-surface-container-lowest rounded p-space-md shadow-sm hover:shadow transition-shadow flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono-data text-mono-data uppercase tracking-wider text-outline">Stripe</span>
+<span class="px-space-xs py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+                  Submitted Oct 10
+                </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface leading-tight mb-space-xs">University SWE Internship</h2>
+<div class="p-space-xs px-space-sm rounded bg-surface-container-high my-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary-container">event</span> Interview: Nov 04
+                </span>
+</div>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[16px] shrink-0 mt-0.5">developer_mode</span>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Scheduled Milestone</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate block">Prepare system design basics</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Rhodes Scholarship -->
+<div class="bg-surface-container-lowest rounded p-space-md shadow-sm hover:shadow transition-shadow flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono-data text-mono-data uppercase tracking-wider text-outline">Rhodes Trust</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+                  Submitted Oct 02
+                </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface leading-tight mb-space-xs">Rhodes Scholarship</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                Postgraduate study fellowship at the University of Oxford. Institutional endorsement dossier locked.
+              </p>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="p-space-xs px-space-sm rounded bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[16px] shrink-0 mt-0.5">hourglass_empty</span>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Committee State</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium line-clamp-2 block leading-snug">Awaiting endorsement committee decision</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ALTERNATIVE REGISTER: LIST VIEW (Hidden by default, toggled via UI) -->
+<div class="w-full hidden pb-space-lg" id="list-view">
+<div class="bg-surface-container-lowest rounded shadow-sm overflow-hidden">
+<!-- Table Header -->
+<div class="grid grid-cols-12 px-space-lg py-space-sm bg-surface-container-low font-label-sm text-label-sm uppercase tracking-wider text-outline">
+<div class="col-span-4">Program &amp; Sponsor</div>
+<div class="col-span-2">Stage Category</div>
+<div class="col-span-2">Filing Deadline</div>
+<div class="col-span-3">Immediate Next Action</div>
+<div class="col-span-1 text-right">Action</div>
+</div>
+<!-- Row 1: NSF REU -->
+<div class="grid grid-cols-12 items-center px-space-lg py-space-md hover:bg-surface-container-low/60 transition-colors">
+<div class="col-span-4 flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">science</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">NSF REU: AI &amp; Robotics</div>
+<div class="font-mono-data text-mono-data text-outline">University of Washington · Seattle, WA</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-space-xs py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Ready to Submit</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md text-secondary font-medium">Nov 05, 2025</span>
+<span class="block font-mono-data text-mono-data text-outline">12 days left</span>
+</div>
+<div class="col-span-3">
+<span class="font-body-sm text-body-sm text-on-surface font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[16px]">task_alt</span>
+            Submit via official university portal
+          </span>
+<span class="font-label-sm text-label-sm text-outline">0 of 7 tasks pending</span>
+</div>
+<div class="col-span-1 text-right">
+<button class="px-space-sm py-1 rounded bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-colors">
+            Submit
+          </button>
+</div>
+</div>
+<!-- Row 2: Microsoft Explore -->
+<div class="grid grid-cols-12 items-center px-space-lg py-space-md bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="col-span-4 flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[18px]">terminal</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">Explore Internship</div>
+<div class="font-mono-data text-mono-data text-outline">Microsoft · Redmond, WA</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm">In Progress</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md text-secondary font-semibold">Oct 28, 2025</span>
+<span class="block font-mono-data text-mono-data text-secondary">Urgent (4 days)</span>
+</div>
+<div class="col-span-3">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Tailor resume for engineering track</span>
+<span class="font-label-sm text-label-sm text-outline">2 tasks pending</span>
+</div>
+<div class="col-span-1 text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+            Review
+          </button>
+</div>
+</div>
+<!-- Row 3: Google STEP -->
+<div class="grid grid-cols-12 items-center px-space-lg py-space-md bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="col-span-4 flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">code</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">STEP Internship</div>
+<div class="font-mono-data text-mono-data text-outline">Google · Mountain View, CA</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm">Researching</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md text-secondary font-medium">Nov 14, 2025</span>
+<span class="block font-mono-data text-mono-data text-outline">21 days left</span>
+</div>
+<div class="col-span-3">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Verify CPT work authorization</span>
+<span class="font-label-sm text-label-sm text-outline">3 tasks pending</span>
+</div>
+<div class="col-span-1 text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+            Review
+          </button>
+</div>
+</div>
+<!-- Row 4: Fulbright US-UK -->
+<div class="grid grid-cols-12 items-center px-space-lg py-space-md bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="col-span-4 flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline text-[18px]">public</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">US-UK Summer Institute</div>
+<div class="font-mono-data text-mono-data text-outline">Fulbright Commission · London, UK</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm">Awaiting Docs</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md text-on-surface">Nov 20, 2025</span>
+<span class="block font-mono-data text-mono-data text-outline">27 days left</span>
+</div>
+<div class="col-span-3">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Upload official Fall transcript PDF</span>
+<span class="font-label-sm text-label-sm text-outline">2 tasks pending</span>
+</div>
+<div class="col-span-1 text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+            Review
+          </button>
+</div>
+</div>
+<!-- Row 5: DAAD RISE -->
+<div class="grid grid-cols-12 items-center px-space-lg py-space-md bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="col-span-4 flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline text-[18px]">school</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">RISE Germany</div>
+<div class="font-mono-data text-mono-data text-outline">DAAD · Heidelberg, Germany</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm">In Progress</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md text-on-surface">Nov 30, 2025</span>
+<span class="block font-mono-data text-mono-data text-outline">37 days left</span>
+</div>
+<div class="col-span-3">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Draft 2-page Statement of Purpose</span>
+<span class="font-label-sm text-label-sm text-outline">2 tasks pending</span>
+</div>
+<div class="col-span-1 text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+            Review
+          </button>
+</div>
+</div>
+<!-- Row 6: Jane Street Focus Fellowship -->
+<div class="grid grid-cols-12 items-center px-space-lg py-space-md bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="col-span-4 flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline text-[18px]">functions</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">Focus Fellowship</div>
+<div class="font-mono-data text-mono-data text-outline">Jane Street · New York, NY</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm">Researching</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md text-on-surface">Dec 01, 2025</span>
+<span class="block font-mono-data text-mono-data text-outline">38 days left</span>
+</div>
+<div class="col-span-3">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Review coding sample requirements</span>
+<span class="font-label-sm text-label-sm text-outline">4 tasks pending</span>
+</div>
+<div class="col-span-1 text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+            Review
+          </button>
+</div>
+</div>
+<!-- Row 7: ETH Zurich -->
+<div class="grid grid-cols-12 items-center px-space-lg py-space-md bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="col-span-4 flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline text-[18px]">account_balance</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">Student Summer Research</div>
+<div class="font-mono-data text-mono-data text-outline">ETH Zurich · Zurich, Switzerland</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm">Awaiting Docs</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md text-on-surface">Dec 15, 2025</span>
+<span class="block font-mono-data text-mono-data text-outline">52 days left</span>
+</div>
+<div class="col-span-3">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Request letter from Prof. Miller</span>
+<span class="font-label-sm text-label-sm text-outline">1 pending doc</span>
+</div>
+<div class="col-span-1 text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+            Review
+          </button>
+</div>
+</div>
+<!-- Row 8: Stripe University SWE -->
+<div class="grid grid-cols-12 items-center px-space-lg py-space-md bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="col-span-4 flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">payments</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">University SWE Internship</div>
+<div class="font-mono-data text-mono-data text-outline">Stripe · Seattle / Remote</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-space-xs py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Under Review</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md text-outline">Submitted Oct 10</span>
+<span class="block font-mono-data text-mono-data text-primary-container font-semibold">Interview: Nov 04</span>
+</div>
+<div class="col-span-3">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Prepare system design basics</span>
+<span class="font-label-sm text-label-sm text-outline">Technical round 1</span>
+</div>
+<div class="col-span-1 text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+            Dossier
+          </button>
+</div>
+</div>
+<!-- Row 9: Rhodes Scholarship -->
+<div class="grid grid-cols-12 items-center px-space-lg py-space-md bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<div class="col-span-4 flex items-center gap-space-md">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline text-[18px]">history_edu</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">Rhodes Scholarship</div>
+<div class="font-mono-data text-mono-data text-outline">Rhodes Trust · Oxford, UK</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm">Under Review</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-md text-label-md text-outline">Submitted Oct 02</span>
+<span class="block font-mono-data text-mono-data text-outline">Dossier Locked</span>
+</div>
+<div class="col-span-3">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Awaiting endorsement committee decision</span>
+<span class="font-label-sm text-label-sm text-outline">Provost review in session</span>
+</div>
+<div class="col-span-1 text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+            Dossier
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Workspace Footnote & Quick Insights Panel -->
+<div class="mt-space-lg grid grid-cols-1 lg:grid-cols-3 gap-space-md items-start">
+<div class="p-space-md rounded bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">auto_stories</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Archival Recommendation</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Letters of recommendation from faculty require on average 14 calendar days turnaround time. Priority for ETH Zurich should be initiated before November 01.
+      </p>
+</div>
+<div class="p-space-md rounded bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">notification_important</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Next Critical Cutoff</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Microsoft Explore</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant">4 Days remaining · Oct 28 23:59 PDT</span>
+</div>
+<span class="font-mono-data text-mono-data px-2 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-semibold">Priority 1</span>
+</div>
+</div>
+<div class="p-space-md rounded bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="material-symbols-outlined text-[18px] text-outline">sync</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Sync Status</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-mono-data text-on-surface">Registrar API: Verified 10m ago</span>
+<span class="material-symbols-outlined text-primary text-[18px]">cloud_done</span>
+</div>
+</div>
+</div>
+<!-- Inline Tab Switcher Logic -->
+<script>
+    function switchView(mode) {
+      const kanbanView = document.getElementById('kanban-view');
+      const listView = document.getElementById('list-view');
+      const btnKanban = document.getElementById('btn-kanban-view');
+      const btnList = document.getElementById('btn-list-view');
+
+      if (mode === 'kanban') {
+        kanbanView.classList.remove('hidden');
+        listView.classList.add('hidden');
+        btnKanban.className = "flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container-lowest text-on-surface shadow-sm font-label-md text-label-md transition-all";
+        btnList.className = "flex items-center gap-space-xs px-space-md py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all";
+      } else {
+        kanbanView.classList.add('hidden');
+        listView.classList.remove('hidden');
+        btnList.className = "flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container-lowest text-on-surface shadow-sm font-label-md text-label-md transition-all";
+        btnKanban.className = "flex items-center gap-space-xs px-space-md py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all";
+      }
+    }
+  </script>
+</div></main></div></body></html>
