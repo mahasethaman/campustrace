@@ -13,27 +13,24 @@ Plan → Design → Implement → Understand → Test → Commit
 ## Phase 0: Project Foundation
 
 - Inspect existing repository. (Complete)
-- Understand current technology stack. (Complete)
-- Finalize architecture documentation. (In progress)
-- Confirm pending selections (AI provider, email delivery provider, reminder scheduling implementation, hosting platform, and final PDF/QR libraries).
-- Confirm development environment.
-- Establish Git workflow.
+- Understand current technology stack and design exports. (Complete)
+- Finalize architecture and design system documentation. (Complete)
+- Confirm development environment and establish Git workflow. (Complete)
+- Confirm pending backend/deployment selections (AI provider, email delivery provider, reminder scheduling implementation, hosting platform, and final PDF/QR libraries) before respective phases.
 
 Completion criteria:
 
 - Repository structure understood.
 - Development environment verified.
-- Initial architecture and database design agreed upon.
+- Initial architecture, database design, and design system agreed upon.
 
 ## Phase 1: Application Foundation
 
-- Set up React and TypeScript if not already present.
-- Configure Vite.
-- Configure Tailwind CSS.
-- Establish reusable UI components.
-- Create responsive application layout.
-- Set up Supabase project.
-- Configure authentication.
+- Set up React, TypeScript, Vite, Tailwind CSS, shadcn/ui foundations, React Router, Lucide React, and Zod. (In progress)
+- Implement canonical Academic Editorial design system and reusable UI primitives. (In progress)
+- Create responsive application layout shell and MVP route structure (with Auth and Profile UI shells). (In progress)
+- Build out individual MVP screens incrementally after foundation review.
+- Set up Supabase project and configure authentication (after frontend foundation approval).
 
 Completion criteria:
 

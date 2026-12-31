@@ -40,7 +40,9 @@ Use a hybrid ecosystem rather than depending on a single AI model.
 | TypeScript | Type safety |
 | Vite | Development and build tooling |
 | Tailwind CSS | Styling |
-| shadcn/ui | Reusable UI components |
+| shadcn/ui | Reusable accessible UI primitives |
+| React Router | Client-side navigation and route layout |
+| Lucide React | Vector iconography |
 | Zod | Runtime validation |
 
 ## 5. Backend and Database

@@ -2,9 +2,9 @@
 
 ## Project Status
 
-CampusTrace has completed its initial repository audit and is currently finalizing its architecture and database design documentation before implementation begins.
+CampusTrace has completed Phase 0 (repository audit, Stitch design audit, Git setup, and architecture documentation) and is beginning Phase 1: frontend foundation implementation (design system, responsive application shell, route structure, and Auth/Profile UI shells).
 
-No application code, dependencies, or database migrations have been created yet.
+Backend services (Supabase), database migrations, and AI processing are not yet connected.
 
 ## Product Summary
 
@@ -41,8 +41,9 @@ Initially, the platform is designed for university and college students.
 
 ## Initial Technical Direction
 
-- Frontend: React, TypeScript, Vite
-- Styling: Tailwind CSS and shadcn/ui
+- Frontend: React, TypeScript, Vite, React Router
+- Styling & Icons: Tailwind CSS, shadcn/ui, Lucide React
+- Validation: Zod
 - Backend: Supabase
 - Database: PostgreSQL
 - Authentication: Supabase Auth
@@ -71,11 +72,13 @@ These are proposed choices, not immutable decisions. Verify the existing reposit
 3. **Immutable Extraction Evidence and Separate User Corrections:** Preserve original AI extraction outputs (including structured eligibility criteria) and source evidence immutably, store user corrections separately, and create confirmed opportunities using the final user-approved values via an atomic, idempotent transaction while retaining the draft as an audit record.
 4. **Online-First PWA Scope:** Build the MVP as an installable, responsive, online-first Progressive Web App (PWA). Full offline submission queues and offline synchronization are excluded from the MVP.
 
-Additional schema and delivery refinements:
+Additional schema, design, and delivery refinements:
 
 - Use PostgreSQL `CHECK` constraints for constrained database statuses, priorities, task sources, and reminder fields, keeping UI display labels separate from snake_case database values.
 - Represent eligibility criteria structurally (preserving original wording, normalized interpretation, supporting evidence, extraction basis, and verification state) and never assume unlisted nationalities, degrees, or branches are allowed or prohibited.
 - Implement reliable email reminders before adding web push notifications.
+- Adopt the canonical **Academic Editorial** design system (`#F7F6F1` background, `#FFFFFF` surface, `#292F2B` primary text, `#426454` primary accent, `#DCE6DC` secondary accent, `#BD8065` warm accent, `#E7E5DC` borders; `Newsreader`, `Inter`, and `JetBrains Mono` typography; `lucide-react` icons).
+- Keep MVP navigation focused on core MVP routes (`/`, `/inbox`, `/opportunities`, `/applications`, `/tasks`, `/profile`, `/settings`) and exclude non-MVP Stitch placeholder concepts (such as external registrar APIs, calendar sync feeds, or campus email relays).
 
 ## Pending Decisions
 
@@ -89,14 +92,13 @@ The following choices remain unresolved and require compatibility and free-tier 
 
 ## Current Development Phase
 
-Phase 0 (Project Foundation): Repository inspection is complete, and architecture/schema documentation is being finalized prior to Git initialization and application scaffolding.
+Phase 1 (Application Foundation — Frontend Shell): Implementing the Vite + React + TypeScript + Tailwind + shadcn/ui foundation, design system tokens, responsive layout shell, route structure, and Auth/Profile UI shells without backend or AI wiring.
 
 ## Next Actions
 
-1. Finalize and review all updated architecture documentation.
-2. Initialize Git and `.gitignore`.
-3. Confirm pending choices (AI provider, email delivery provider, reminder scheduling implementation, hosting platform, and final PDF/QR libraries) against compatibility and free-tier verification.
-4. Begin Phase 1 (Application Foundation) only after Phase 0 sign-off.
+1. Complete and verify the Phase 1 frontend foundation (build, TypeScript checks, lint, responsive layouts).
+2. Review and approve the Phase 1 shell before building individual dashboard and feature screens.
+3. Connect Supabase Auth and implement Phase 2 database schema + RLS after confirming pending backend details.
 
 ## Important Instruction
 

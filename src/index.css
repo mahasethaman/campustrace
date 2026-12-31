@@ -1,0 +1,111 @@
+/*
+ * CampusTrace — Global Styles
+ * ============================================================
+ * Tailwind CSS v4 uses a CSS-first configuration approach.
+ *
+ * Instead of a tailwind.config.ts file, all design tokens are
+ * defined here using the @theme block. Tailwind reads this file
+ * at build time and generates utility classes from these values.
+ *
+ * For example, --color-primary: #426454 makes bg-primary,
+ * text-primary, and border-primary available as utility classes.
+ *
+ * The @import "tailwindcss" line loads Tailwind's base reset,
+ * component styles, and utility classes.
+ * ============================================================
+ */
+
+@import 'tailwindcss';
+
+/* ── Design tokens ─────────────────────────────────────────── */
+@theme {
+  /* Colour palette — Academic Editorial */
+  --color-background: #f7f6f1;
+  --color-surface: #ffffff;
+
+  --color-text-primary: #292f2b;
+  --color-text-secondary: #575e58;
+  --color-text-muted: #6c736c;
+
+  --color-primary: #426454;
+  --color-primary-hover: #355144;
+  --color-on-primary: #ffffff;
+
+  --color-secondary: #dce6dc;
+  --color-on-secondary: #264034;
+
+  --color-warm: #bd8065;
+  --color-warm-subtle: #faf0eb;
+
+  --color-border: #e7e5dc;
+  --color-border-strong: #d3cfc2;
+
+  --color-error: #b43c3c;
+  --color-error-subtle: #fceeee;
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Layout dimensions */
+  --sidebar-width: 240px;
+  --header-height: 64px;
+}
+
+/* ── Base layer ────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  p,
+  ul,
+  ol {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
