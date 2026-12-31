@@ -5,6 +5,7 @@ import {
   BookOpen,
   ClipboardList,
   CheckSquare,
+  Calendar,
   User,
   Settings,
   X,
@@ -22,6 +23,7 @@ const primaryNav = [
   { to: '/opportunities', label: 'Opportunities', icon: BookOpen },
   { to: '/applications', label: 'Applications', icon: ClipboardList },
   { to: '/tasks', label: 'Tasks & Deadlines', icon: CheckSquare },
+  { to: '/calendar', label: 'Calendar', icon: Calendar },
 ]
 
 const secondaryNav = [

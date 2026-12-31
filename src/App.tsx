@@ -4,9 +4,12 @@ import LoginPage from '@/pages/LoginPage'
 import SignupPage from '@/pages/SignupPage'
 import DashboardPage from '@/pages/DashboardPage'
 import InboxPage from '@/pages/InboxPage'
+import DraftReviewPage from '@/pages/DraftReviewPage'
 import OpportunitiesPage from '@/pages/OpportunitiesPage'
+import OpportunityDetailPage from '@/pages/OpportunityDetailPage'
 import ApplicationsPage from '@/pages/ApplicationsPage'
 import TasksPage from '@/pages/TasksPage'
+import CalendarPage from '@/pages/CalendarPage'
 import ProfilePage from '@/pages/ProfilePage'
 import SettingsPage from '@/pages/SettingsPage'
 
@@ -36,8 +39,16 @@ const router = createBrowserRouter([
         element: <InboxPage />,
       },
       {
+        path: 'inbox/:id/review',
+        element: <DraftReviewPage />,
+      },
+      {
         path: 'opportunities',
         element: <OpportunitiesPage />,
+      },
+      {
+        path: 'opportunities/:id',
+        element: <OpportunityDetailPage />,
       },
       {
         path: 'applications',
@@ -46,6 +57,10 @@ const router = createBrowserRouter([
       {
         path: 'tasks',
         element: <TasksPage />,
+      },
+      {
+        path: 'calendar',
+        element: <CalendarPage />,
       },
       {
         path: 'profile',
