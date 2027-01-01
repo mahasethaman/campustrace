@@ -30,3 +30,5 @@ desktop.ini
 
 # Supabase local temporary data
 supabase/.temp/
+
+.eve.local

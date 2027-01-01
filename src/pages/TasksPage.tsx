@@ -1,37 +1,80 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CheckSquare, Plus, Trash2, Check } from 'lucide-react'
-import { campusTraceService } from '@/services/campusTraceService'
+import { useAuth } from '@/contexts/AuthContext'
+import { supabaseDataService } from '@/services/supabase/dataService'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
 import type { Priority, TaskItem } from '@/types/domain'
 
 export default function TasksPage() {
-  const [tasks, setTasks] = useState<TaskItem[]>(() => campusTraceService.getTasks())
+  const { user } = useAuth()
+  const [tasks, setTasks] = useState<TaskItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [filter, setFilter] = useState<'all' | 'open' | 'completed'>('all')
   const [title, setTitle] = useState('')
   const [dueDate, setDueDate] = useState('2027-01-15')
   const [priority, setPriority] = useState<Priority>('medium')
 
-  const handleAdd = (e: React.FormEvent) => {
+  useEffect(() => {
+    let active = true
+    supabaseDataService
+      .getTasks()
+      .then((data) => {
+        if (active) setTasks(data)
+      })
+      .catch((err: Error) => {
+        if (active) setError(err.message)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!title.trim()) return
-    campusTraceService.addTask({
-      title: title.trim(),
-      dueDate,
-      priority,
-    })
-    setTasks(campusTraceService.getTasks())
-    setTitle('')
+    if (!user || !title.trim() || submitting) return
+    setSubmitting(true)
+    setError(null)
+    try {
+      const created = await supabaseDataService.addTask(user.id, {
+        title: title.trim(),
+        dueDate,
+        priority,
+      })
+      setTasks((prev) => [created, ...prev])
+      setTitle('')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to create task')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
-  const handleToggle = (id: string) => {
-    campusTraceService.toggleTask(id)
-    setTasks(campusTraceService.getTasks())
+  const handleToggle = async (task: TaskItem) => {
+    setError(null)
+    try {
+      await supabaseDataService.toggleTask(task.id, !task.completed)
+      setTasks((prev) =>
+        prev.map((t) => (t.id === task.id ? { ...t, completed: !t.completed } : t))
+      )
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to update task')
+    }
   }
 
-  const handleDelete = (id: string) => {
-    campusTraceService.deleteTask(id)
-    setTasks(campusTraceService.getTasks())
+  const handleDelete = async (id: string) => {
+    setError(null)
+    try {
+      await supabaseDataService.deleteTask(id)
+      setTasks((prev) => prev.filter((t) => t.id !== id))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to delete task')
+    }
   }
 
   const filtered = tasks.filter((t) => {
@@ -43,16 +86,13 @@ export default function TasksPage() {
   return (
     <section className="space-y-6">
       <header className="space-y-1 border-b border-border pb-5">
-        <p className="font-mono text-xs tracking-wider text-text-muted uppercase">
-          Action Items · Sample Preview
-        </p>
+        <p className="font-mono text-xs tracking-wider text-text-muted uppercase">Action Items</p>
         <h1 className="font-serif text-3xl text-text-primary">Tasks &amp; Deadlines</h1>
         <p className="text-sm text-text-secondary">
           Manage application checklists, document requests, and upcoming submission dates.
         </p>
       </header>
 
-      {/* Add Task Form */}
       <form
         onSubmit={handleAdd}
         className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 sm:flex-row sm:items-end"
@@ -102,14 +142,20 @@ export default function TasksPage() {
 
         <button
           type="submit"
-          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover"
+          disabled={submitting}
+          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover disabled:opacity-60"
         >
           <Plus className="h-4 w-4" />
-          <span>Add</span>
+          <span>{submitting ? 'Adding...' : 'Add'}</span>
         </button>
       </form>
 
-      {/* Filter Tabs */}
+      {error && (
+        <p className="rounded-md border border-error/30 bg-error-subtle px-3 py-2 text-xs text-error">
+          {error}
+        </p>
+      )}
+
       <div className="flex gap-1.5">
         {(['all', 'open', 'completed'] as const).map((tab) => (
           <button
@@ -127,8 +173,11 @@ export default function TasksPage() {
         ))}
       </div>
 
-      {/* Task List */}
-      {filtered.length === 0 ? (
+      {loading ? (
+        <div className="rounded-lg border border-border bg-surface p-6 text-sm text-text-secondary">
+          Loading tasks...
+        </div>
+      ) : filtered.length === 0 ? (
         <EmptyState
           icon={CheckSquare}
           title="No tasks in this view"
@@ -144,7 +193,7 @@ export default function TasksPage() {
               <div className="flex items-start gap-3">
                 <button
                   type="button"
-                  onClick={() => handleToggle(task.id)}
+                  onClick={() => handleToggle(task)}
                   aria-label={task.completed ? 'Mark as incomplete' : 'Mark as complete'}
                   className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
                     task.completed
@@ -170,7 +219,9 @@ export default function TasksPage() {
               </div>
 
               <div className="flex items-center gap-3 self-end sm:self-auto">
-                <span className="font-mono text-xs text-text-muted">{task.dueDate}</span>
+                <span className="font-mono text-xs text-text-muted">
+                  {task.dueDate || 'No date'}
+                </span>
                 <StatusBadge
                   label={task.priority}
                   tone={task.priority === 'high' ? 'warm' : 'neutral'}

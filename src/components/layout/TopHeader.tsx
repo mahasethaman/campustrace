@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Menu, Search, Bell, User, ChevronDown, Plus, Settings, LogOut } from 'lucide-react'
+import { useAuth } from '@/contexts/AuthContext'
 
 interface TopHeaderProps {
   onMenuClick: () => void
@@ -27,9 +28,17 @@ const sampleNotifications = [
  * Quick Capture button, notifications popover, and profile dropdown.
  */
 export function TopHeader({ onMenuClick, onQuickCaptureClick }: TopHeaderProps) {
+  const { user, signOut } = useAuth()
+  const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+
+  const handleSignOut = async () => {
+    setProfileOpen(false)
+    await signOut()
+    navigate('/login', { replace: true })
+  }
 
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-surface px-4 sm:px-6 lg:px-8">
@@ -123,7 +132,9 @@ export function TopHeader({ onMenuClick, onQuickCaptureClick }: TopHeaderProps) 
             <span className="flex h-7 w-7 items-center justify-center rounded-full border border-border bg-secondary text-on-secondary">
               <User className="h-3.5 w-3.5" />
             </span>
-            <span className="hidden sm:inline">Student</span>
+            <span className="hidden sm:inline">
+              {user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Student'}
+            </span>
             <ChevronDown className="h-3.5 w-3.5 text-text-muted" />
           </button>
 
@@ -146,14 +157,14 @@ export function TopHeader({ onMenuClick, onQuickCaptureClick }: TopHeaderProps) 
                 <span>Settings</span>
               </Link>
               <div className="my-1 border-t border-border" />
-              <Link
-                to="/login"
-                onClick={() => setProfileOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 text-sm text-text-secondary hover:bg-background hover:text-text-primary"
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm text-text-secondary hover:bg-background hover:text-text-primary"
               >
                 <LogOut className="h-4 w-4" />
                 <span>Sign out</span>
-              </Link>
+              </button>
             </div>
           )}
         </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Inbox,
@@ -9,8 +9,10 @@ import {
   Search,
   ArrowRight,
   Plus,
+  Trash2,
 } from 'lucide-react'
-import { campusTraceService } from '@/services/campusTraceService'
+import { useAuth } from '@/contexts/AuthContext'
+import { supabaseDataService } from '@/services/supabase/dataService'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
 import type { InboxItem, InboxSourceType, InboxStatus } from '@/types/domain'
@@ -24,26 +26,66 @@ const sourceIcons: Record<InboxSourceType, typeof LinkIcon> = {
 }
 
 export default function InboxPage() {
-  const [items, setItems] = useState<InboxItem[]>(() => campusTraceService.getInboxItems())
+  const { user } = useAuth()
+  const [items, setItems] = useState<InboxItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<InboxStatus | 'all'>('all')
   const [captureType, setCaptureType] = useState<InboxSourceType>('url')
   const [captureInput, setCaptureInput] = useState('')
 
-  const handleCapture = (e: React.FormEvent) => {
+  useEffect(() => {
+    let active = true
+    supabaseDataService
+      .getInboxItems()
+      .then((data) => {
+        if (active) setItems(data)
+      })
+      .catch((err: Error) => {
+        if (active) setError(err.message)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const handleCapture = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!captureInput.trim()) return
-    const title =
-      captureType === 'url'
-        ? captureInput.replace(/^https?:\/\//, '').slice(0, 60)
-        : captureInput.slice(0, 60)
-    campusTraceService.addInboxItem({
-      title,
-      sourceType: captureType,
-      sourceValue: captureInput.trim(),
-    })
-    setItems(campusTraceService.getInboxItems())
-    setCaptureInput('')
+    if (!user || !captureInput.trim() || submitting) return
+    setSubmitting(true)
+    setError(null)
+    try {
+      const title =
+        captureType === 'url'
+          ? captureInput.trim().replace(/^https?:\/\//, '').slice(0, 60)
+          : captureInput.trim().slice(0, 60)
+      const created = await supabaseDataService.addInboxItem(user.id, {
+        title,
+        sourceType: captureType,
+        sourceValue: captureInput.trim(),
+      })
+      setItems((prev) => [created, ...prev])
+      setCaptureInput('')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to capture item')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const handleDelete = async (id: string) => {
+    setError(null)
+    try {
+      await supabaseDataService.deleteInboxItem(id)
+      setItems((prev) => prev.filter((item) => item.id !== id))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to delete item')
+    }
   }
 
   const filtered = items.filter((item) => {
@@ -59,7 +101,7 @@ export default function InboxPage() {
     <section className="space-y-6">
       <header className="space-y-1 border-b border-border pb-5">
         <p className="font-mono text-xs tracking-wider text-text-muted uppercase">
-          Universal Inbox · Sample Preview
+          Universal Inbox
         </p>
         <h1 className="font-serif text-3xl text-text-primary">My Inbox</h1>
         <p className="text-sm text-text-secondary">
@@ -68,7 +110,6 @@ export default function InboxPage() {
         </p>
       </header>
 
-      {/* Capture Form */}
       <form
         onSubmit={handleCapture}
         className="space-y-4 rounded-lg border border-border bg-surface p-5"
@@ -109,19 +150,24 @@ export default function InboxPage() {
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
+            disabled={submitting}
+            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover disabled:opacity-60"
           >
             <Plus className="h-4 w-4" />
-            <span>Add to Inbox</span>
+            <span>{submitting ? 'Saving...' : 'Add to Inbox'}</span>
           </button>
         </div>
         <p className="text-xs text-text-muted">
-          Note: New items are queued locally. Server-side AI extraction will run once Edge
-          Functions are connected.
+          Items are saved to your Supabase inbox. AI extraction will be connected in Phase 3.
         </p>
       </form>
 
-      {/* Filters */}
+      {error && (
+        <p className="rounded-md border border-error/30 bg-error-subtle px-3 py-2 text-xs text-error">
+          {error}
+        </p>
+      )}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-xs">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-text-muted" />
@@ -152,12 +198,15 @@ export default function InboxPage() {
         </div>
       </div>
 
-      {/* Inbox List */}
-      {filtered.length === 0 ? (
+      {loading ? (
+        <div className="rounded-lg border border-border bg-surface p-6 text-sm text-text-secondary">
+          Loading inbox...
+        </div>
+      ) : filtered.length === 0 ? (
         <EmptyState
           icon={Inbox}
           title="No matching inbox items"
-          description="Try clearing your search filter or capture a new opportunity above."
+          description="Capture a new opportunity above or adjust your filters."
         />
       ) : (
         <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
@@ -200,6 +249,14 @@ export default function InboxPage() {
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(item.id)}
+                    aria-label={`Delete ${item.title}`}
+                    className="rounded p-1 text-text-muted hover:bg-error-subtle hover:text-error"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
                 </div>
               </li>
             )

@@ -1,35 +1,54 @@
 import { useState } from 'react'
 import { X, Link as LinkIcon, FileText } from 'lucide-react'
+import { useAuth } from '@/contexts/AuthContext'
+import { supabaseDataService } from '@/services/supabase/dataService'
 
 interface QuickCaptureModalProps {
   isOpen: boolean
   onClose: () => void
 }
 
-type CaptureKind = 'url' | 'note'
+type CaptureKind = 'url' | 'text'
 
-/**
- * QuickCaptureModal
- *
- * Allows students to capture a link or raw note into CampusTrace.
- * Currently operates as a frontend-only form; backend submission
- * will be connected in a later phase.
- */
 export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
+  const { user } = useAuth()
   const [kind, setKind] = useState<CaptureKind>('url')
   const [value, setValue] = useState('')
-  const [submittedNotice, setSubmittedNotice] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [savedNotice, setSavedNotice] = useState(false)
 
   if (!isOpen) return null
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!value.trim()) return
-    setSubmittedNotice(true)
+    if (!user || !value.trim() || saving) return
+    setSaving(true)
+    setError(null)
+    setSavedNotice(false)
+
+    try {
+      const title =
+        kind === 'url'
+          ? value.trim().replace(/^https?:\/\//, '').slice(0, 60)
+          : value.trim().slice(0, 60)
+      await supabaseDataService.addInboxItem(user.id, {
+        title,
+        sourceType: kind,
+        sourceValue: value.trim(),
+      })
+      setSavedNotice(true)
+      setValue('')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to save to inbox')
+    } finally {
+      setSaving(false)
+    }
   }
 
   const handleClose = () => {
-    setSubmittedNotice(false)
+    setSavedNotice(false)
+    setError(null)
     setValue('')
     onClose()
   }
@@ -62,13 +81,12 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
         </div>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          {/* Capture type selector */}
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => {
                 setKind('url')
-                setSubmittedNotice(false)
+                setSavedNotice(false)
               }}
               className={`flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
                 kind === 'url'
@@ -82,11 +100,11 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
             <button
               type="button"
               onClick={() => {
-                setKind('note')
-                setSubmittedNotice(false)
+                setKind('text')
+                setSavedNotice(false)
               }}
               className={`flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
-                kind === 'note'
+                kind === 'text'
                   ? 'border-primary bg-secondary text-on-secondary'
                   : 'border-border bg-background text-text-secondary hover:text-text-primary'
               }`}
@@ -96,7 +114,6 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
             </button>
           </div>
 
-          {/* Input field */}
           <div className="space-y-1.5">
             <label htmlFor="capture-input" className="block text-sm font-medium text-text-primary">
               {kind === 'url' ? 'Opportunity URL' : 'Paste announcement or notes'}
@@ -108,7 +125,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
                 value={value}
                 onChange={(e) => {
                   setValue(e.target.value)
-                  setSubmittedNotice(false)
+                  setSavedNotice(false)
                 }}
                 placeholder="https://example.edu/fellowship"
                 required
@@ -121,7 +138,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
                 value={value}
                 onChange={(e) => {
                   setValue(e.target.value)
-                  setSubmittedNotice(false)
+                  setSavedNotice(false)
                 }}
                 placeholder="Paste details from an email, poster, or department notice..."
                 required
@@ -130,10 +147,15 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
             )}
           </div>
 
-          {submittedNotice && (
-            <div className="rounded-md border border-border bg-background px-3 py-2.5 text-xs text-text-secondary">
-              Capture form validated locally. Backend inbox storage and AI extraction are not
-              connected yet.
+          {error && (
+            <p className="rounded-md border border-error/30 bg-error-subtle px-3 py-2 text-xs text-error">
+              {error}
+            </p>
+          )}
+
+          {savedNotice && (
+            <div className="rounded-md border border-secondary bg-secondary px-3 py-2.5 text-xs text-on-secondary">
+              Saved to your Universal Inbox in Supabase.
             </div>
           )}
 
@@ -143,13 +165,14 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
               onClick={handleClose}
               className="rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-text-secondary hover:bg-background hover:text-text-primary"
             >
-              Cancel
+              Close
             </button>
             <button
               type="submit"
-              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
+              disabled={saving}
+              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover disabled:opacity-60"
             >
-              Save to Inbox
+              {saving ? 'Saving...' : 'Save to Inbox'}
             </button>
           </div>
         </form>

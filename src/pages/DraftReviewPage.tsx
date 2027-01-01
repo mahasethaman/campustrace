@@ -1,39 +1,61 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
 import { ArrowLeft, Check, X, AlertCircle, ExternalLink } from 'lucide-react'
-import { campusTraceService } from '@/services/campusTraceService'
+import { supabaseDataService } from '@/services/supabase/dataService'
 import { StatusBadge } from '@/components/ui/StatusBadge'
+import type { OpportunityDraft } from '@/types/domain'
 
 export default function DraftReviewPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
-  const initialDraft = id ? campusTraceService.getDraftById(id) : undefined
 
-  const [draft, setDraft] = useState(initialDraft)
-  const [title, setTitle] = useState(
-    initialDraft ? (initialDraft.userEdits.title ?? initialDraft.originalExtraction.title) : ''
-  )
-  const [organization, setOrganization] = useState(
-    initialDraft
-      ? (initialDraft.userEdits.organization ?? initialDraft.originalExtraction.organization)
-      : ''
-  )
-  const [deadline, setDeadline] = useState(
-    initialDraft
-      ? (initialDraft.userEdits.deadline ?? initialDraft.originalExtraction.deadline ?? '')
-      : ''
-  )
-  const [location, setLocation] = useState(
-    initialDraft
-      ? (initialDraft.userEdits.location ?? initialDraft.originalExtraction.location)
-      : ''
-  )
-  const [funding, setFunding] = useState(
-    initialDraft
-      ? (initialDraft.userEdits.stipendOrFunding ??
-          initialDraft.originalExtraction.stipendOrFunding)
-      : ''
-  )
+  const [draft, setDraft] = useState<OpportunityDraft | null>(null)
+  const [loading, setLoading] = useState(Boolean(id))
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const [title, setTitle] = useState('')
+  const [organization, setOrganization] = useState('')
+  const [deadline, setDeadline] = useState('')
+  const [location, setLocation] = useState('')
+  const [funding, setFunding] = useState('')
+
+  useEffect(() => {
+    if (!id) return
+    let active = true
+    supabaseDataService
+      .getDraftById(id)
+      .then((data) => {
+        if (!active) return
+        setDraft(data)
+        if (data) {
+          setTitle(data.userEdits.title ?? data.originalExtraction.title)
+          setOrganization(data.userEdits.organization ?? data.originalExtraction.organization)
+          setDeadline(data.userEdits.deadline ?? data.originalExtraction.deadline ?? '')
+          setLocation(data.userEdits.location ?? data.originalExtraction.location)
+          setFunding(
+            data.userEdits.stipendOrFunding ?? data.originalExtraction.stipendOrFunding
+          )
+        }
+      })
+      .catch((err: Error) => {
+        if (active) setError(err.message)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [id])
+
+  if (loading) {
+    return (
+      <div className="rounded-lg border border-border bg-surface p-6 text-sm text-text-secondary">
+        Loading draft...
+      </div>
+    )
+  }
 
   if (!draft) {
     return (
@@ -55,23 +77,38 @@ export default function DraftReviewPage() {
     )
   }
 
-  const handleApprove = () => {
-    campusTraceService.updateDraftEdits(draft.id, {
-      title,
-      organization,
-      deadline: deadline || null,
-      location,
-      stipendOrFunding: funding,
-    })
-    const created = campusTraceService.approveDraft(draft.id)
-    if (created) {
-      navigate(`/opportunities/${created.id}`)
+  const handleApprove = async () => {
+    if (submitting) return
+    setSubmitting(true)
+    setError(null)
+    try {
+      await supabaseDataService.updateDraftEdits(draft.id, {
+        title,
+        organization,
+        deadline: deadline || null,
+        location,
+        stipendOrFunding: funding,
+      })
+      const oppId = await supabaseDataService.approveDraft(draft.id)
+      navigate(`/opportunities/${oppId}`)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to approve draft')
+      setSubmitting(false)
     }
   }
 
-  const handleReject = () => {
-    campusTraceService.rejectDraft(draft.id)
-    setDraft(campusTraceService.getDraftById(draft.id))
+  const handleReject = async () => {
+    if (submitting) return
+    setSubmitting(true)
+    setError(null)
+    try {
+      await supabaseDataService.rejectDraft(draft.id)
+      setDraft({ ...draft, reviewStatus: 'rejected' })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to reject draft')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -106,27 +143,34 @@ export default function DraftReviewPage() {
             <>
               <button
                 type="button"
+                disabled={submitting}
                 onClick={handleReject}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-text-secondary hover:bg-error-subtle hover:text-error"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-text-secondary hover:bg-error-subtle hover:text-error disabled:opacity-60"
               >
                 <X className="h-4 w-4" />
                 <span>Reject</span>
               </button>
               <button
                 type="button"
+                disabled={submitting}
                 onClick={handleApprove}
-                className="inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover"
+                className="inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-hover disabled:opacity-60"
               >
                 <Check className="h-4 w-4" />
-                <span>Approve &amp; Save</span>
+                <span>{submitting ? 'Approving...' : 'Approve & Save'}</span>
               </button>
             </>
           )}
         </div>
       </div>
 
+      {error && (
+        <p className="rounded-md border border-error/30 bg-error-subtle px-3 py-2 text-xs text-error">
+          {error}
+        </p>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Editable Extracted Fields */}
         <div className="space-y-5 rounded-lg border border-border bg-surface p-6 lg:col-span-2">
           <h2 className="font-serif text-xl text-text-primary">Extracted Opportunity Details</h2>
 
@@ -184,7 +228,6 @@ export default function DraftReviewPage() {
             </div>
           </div>
 
-          {/* Eligibility & Evidence */}
           <div className="space-y-3 border-t border-border pt-5">
             <h3 className="font-serif text-lg text-text-primary">Eligibility &amp; Evidence</h3>
             {draft.eligibility.map((crit) => (
@@ -209,7 +252,6 @@ export default function DraftReviewPage() {
           </div>
         </div>
 
-        {/* Source & Missing Information */}
         <div className="space-y-5">
           <div className="rounded-lg border border-border bg-surface p-5">
             <h2 className="font-serif text-lg text-text-primary">Source Material</h2>

@@ -1,13 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { campusTraceService } from '@/services/campusTraceService'
+import { supabaseDataService } from '@/services/supabase/dataService'
+import type { Opportunity, TaskItem } from '@/types/domain'
 
 const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 export default function CalendarPage() {
-  const [currentDate, setCurrentDate] = useState(() => new Date(2027, 0, 1)) // Jan 2027
-  const opportunities = campusTraceService.getOpportunities()
-  const tasks = campusTraceService.getTasks()
+  const [currentDate, setCurrentDate] = useState(() => new Date())
+  const [opportunities, setOpportunities] = useState<Opportunity[]>([])
+  const [tasks, setTasks] = useState<TaskItem[]>([])
+
+  useEffect(() => {
+    let active = true
+    Promise.all([supabaseDataService.getOpportunities(), supabaseDataService.getTasks()]).then(
+      ([opps, tsks]) => {
+        if (!active) return
+        setOpportunities(opps)
+        setTasks(tsks)
+      }
+    )
+    return () => {
+      active = false
+    }
+  }, [])
 
   const year = currentDate.getFullYear()
   const month = currentDate.getMonth()
@@ -39,9 +54,7 @@ export default function CalendarPage() {
     <section className="space-y-6">
       <header className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-end">
         <div className="space-y-1">
-          <p className="font-mono text-xs tracking-wider text-text-muted uppercase">
-            Schedule · Sample Preview
-          </p>
+          <p className="font-mono text-xs tracking-wider text-text-muted uppercase">Schedule</p>
           <h1 className="font-serif text-3xl text-text-primary">Calendar</h1>
           <p className="text-sm text-text-secondary">
             Monthly view of opportunity deadlines and application tasks.
